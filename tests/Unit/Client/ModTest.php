@@ -162,14 +162,6 @@ class ModTest extends ClientTestCase
         $this->assertGetRequest("/v1/games/432", [], 1);
     }
 
-    public function testGetCategoriesWithoutCategoriesReturnsNull(): void
-    {
-        $mod = new Mod($this->createClient(), new ModModel(["id" => 420561]));
-
-        $this->assertNull($mod->getCategories());
-        $this->assertNull($mod->getPrimaryCategory());
-    }
-
     /**
      * @throws ApiException
      */
@@ -190,12 +182,5 @@ class ModTest extends ClientTestCase
 
         $files[0]->fetchMod();
         $this->assertGetRequest("/v1/mods/420561", [], 1);
-    }
-
-    public function testGetLatestFilesWithoutFilesReturnsNull(): void
-    {
-        $mod = new Mod($this->createClient(), new ModModel(["id" => 420561]));
-
-        $this->assertNull($mod->getLatestFiles());
     }
 }

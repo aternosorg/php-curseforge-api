@@ -72,7 +72,7 @@ class CurseForgeAPIClient
     public function __construct(string $apiToken, ?Configuration $configuration = null, ?ClientInterface $httpClient = null)
     {
         $this->httpClient = $httpClient;
-        $this->configuration = $configuration ?? (new Configuration())
+        $this->configuration = $configuration ?? new Configuration()
             ->setUserAgent(static::getDefaultUserAgent());
         $this->setApiToken($apiToken);
     }
@@ -108,14 +108,6 @@ class CurseForgeAPIClient
     public function setConfiguration(Configuration $configuration): static
     {
         $this->configuration = $configuration;
-        $this->configuration->setBooleanFormatForQueryString(Configuration::BOOLEAN_FORMAT_STRING);
-
-        // The ObjectSerializer reads the boolean query string format from the default configuration
-        // instead of the one used for the request, so it has to be set there as well.
-        // Without this, boolean query parameters are sent as 1/0 when a custom configuration is used.
-        Configuration::getDefaultConfiguration()
-            ->setBooleanFormatForQueryString(Configuration::BOOLEAN_FORMAT_STRING);
-
         $this->categories = new CategoriesApi($this->httpClient, $this->configuration);
         $this->files = new FilesApi($this->httpClient, $this->configuration);
         $this->fingerprints = new FingerprintsApi($this->httpClient, $this->configuration);
@@ -254,13 +246,7 @@ class CurseForgeAPIClient
      */
     public function getCategory(int $gameId, int $categoryId): ?Category
     {
-        foreach ($this->getCategories($gameId) as $category) {
-            if ($category->getId() === $categoryId) {
-                return $category;
-            }
-        }
-
-        return null;
+        return array_find($this->getCategories($gameId), fn($category) => $category->getId() === $categoryId);
     }
 
     /**
@@ -316,7 +302,7 @@ class CurseForgeAPIClient
      */
     public function getMods(array $modIds, array $devModIds = [], ?bool $filterPcOnly = null): array
     {
-        $body = (new GetModsByIdsListRequestBody())
+        $body = new GetModsByIdsListRequestBody()
             ->setModIds($modIds)
             ->setDevModIds($devModIds)
             ->setFilterPcOnly($filterPcOnly);
@@ -334,7 +320,7 @@ class CurseForgeAPIClient
      */
     public function getFeaturedMods(int $gameId, array $excludedModIds = [], ?int $gameVersionTypeId = null, ?bool $clientCompatible = null): FeaturedMods
     {
-        $body = (new GetFeaturedModsRequestBody())
+        $body = new GetFeaturedModsRequestBody()
             ->setGameId($gameId)
             ->setExcludedModIds($excludedModIds)
             ->setGameVersionTypeId($gameVersionTypeId);
@@ -400,7 +386,7 @@ class CurseForgeAPIClient
      */
     public function getFiles(array $fileIds): array
     {
-        $body = (new GetModFilesRequestBody())->setFileIds($fileIds);
+        $body = new GetModFilesRequestBody()->setFileIds($fileIds);
         return array_map(fn($file) => new File($this, $file), $this->files->getFiles($body)->getData());
     }
 
@@ -440,7 +426,7 @@ class CurseForgeAPIClient
      */
     public function getFilesByFingerPrintMatches(array $fingerprints, ?int $gameId = null): FingerprintMatchesResult
     {
-        $body = (new GetFingerprintMatchesRequestBody())->setFingerprints($fingerprints);
+        $body = new GetFingerprintMatchesRequestBody()->setFingerprints($fingerprints);
 
         if ($gameId === null) {
             return $this->fingerprints->getFingerprintMatches($body)->getData();
@@ -457,7 +443,7 @@ class CurseForgeAPIClient
      */
     public function getFilesByFuzzyFingerPrintMatches(array $fingerprints, ?int $gameId = null): FingerprintFuzzyMatchResult
     {
-        $body = (new GetFuzzyMatchesRequestBody())->setFingerprints($fingerprints);
+        $body = new GetFuzzyMatchesRequestBody()->setFingerprints($fingerprints);
 
         if ($gameId === null) {
             return $this->fingerprints->getFingerprintFuzzyMatches($body)->getData();

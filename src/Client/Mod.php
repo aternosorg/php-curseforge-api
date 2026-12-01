@@ -66,15 +66,11 @@ class Mod extends ModModel
 
     /**
      * Get the categories of this mod
-     * @return Category[]|null
+     * @return Category[]
      */
-    public function getCategories(): ?array
+    public function getCategories(): array
     {
-        $categories = parent::getCategories();
-        if ($categories === null) {
-            return null;
-        }
-        return array_map(fn(CategoryModel $category) => new Category($this->client, $category), $categories);
+        return array_map(fn(CategoryModel $category) => new Category($this->client, $category), parent::getCategories());
     }
 
     /**
@@ -83,25 +79,16 @@ class Mod extends ModModel
      */
     public function getPrimaryCategory(): ?Category
     {
-        foreach ($this->getCategories() ?? [] as $category) {
-            if ($category->getId() === $this->getPrimaryCategoryId()) {
-                return $category;
-            }
-        }
-        return null;
+        return array_find($this->getCategories(), fn($category) => $category->getId() === $this->getPrimaryCategoryId());
     }
 
     /**
      * Get the latest files of this mod
-     * @return File[]|null
+     * @return File[]
      */
-    public function getLatestFiles(): ?array
+    public function getLatestFiles(): array
     {
-        $files = parent::getLatestFiles();
-        if ($files === null) {
-            return null;
-        }
-        return array_map(fn(FileModel $file) => new File($this->client, $file), $files);
+        return array_map(fn(FileModel $file) => new File($this->client, $file), parent::getLatestFiles());
     }
 
     /**
