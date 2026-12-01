@@ -258,6 +258,12 @@ class GameVersionsByType implements ModelInterface, ArrayAccess, JsonSerializabl
     {
         $invalidProperties = [];
 
+        if ($this->container['type'] === null) {
+            $invalidProperties[] = "'type' can't be null";
+        }
+        if ($this->container['versions'] === null) {
+            $invalidProperties[] = "'versions' can't be null";
+        }
         return $invalidProperties;
     }
 
@@ -273,9 +279,9 @@ class GameVersionsByType implements ModelInterface, ArrayAccess, JsonSerializabl
     /**
      * Gets type
      *
-     * @return int|null
+     * @return int
      */
-    public function getType(): ?int
+    public function getType(): int
     {
         return $this->container['type'];
     }
@@ -283,11 +289,11 @@ class GameVersionsByType implements ModelInterface, ArrayAccess, JsonSerializabl
     /**
      * Sets type
      *
-     * @param int|null $type type
+     * @param int $type type
      *
      * @return $this
      */
-    public function setType(?int $type): static
+    public function setType(int $type): static
     {
         if (is_null($type)) {
             throw new InvalidArgumentException('non-nullable type cannot be null');
@@ -300,9 +306,9 @@ class GameVersionsByType implements ModelInterface, ArrayAccess, JsonSerializabl
     /**
      * Gets versions
      *
-     * @return string[]|null
+     * @return string[]
      */
-    public function getVersions(): ?array
+    public function getVersions(): array
     {
         return $this->container['versions'];
     }
@@ -310,11 +316,11 @@ class GameVersionsByType implements ModelInterface, ArrayAccess, JsonSerializabl
     /**
      * Sets versions
      *
-     * @param string[]|null $versions versions
+     * @param string[] $versions versions
      *
      * @return $this
      */
-    public function setVersions(?array $versions): static
+    public function setVersions(array $versions): static
     {
         if (is_null($versions)) {
             throw new InvalidArgumentException('non-nullable versions cannot be null');

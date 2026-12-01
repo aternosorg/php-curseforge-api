@@ -85,7 +85,7 @@ class ModAuthor implements ModelInterface, ArrayAccess, JsonSerializable
         'id' => false,
         'name' => false,
         'url' => false,
-        'avatar_url' => false
+        'avatar_url' => true
     ];
 
     /**
@@ -272,6 +272,18 @@ class ModAuthor implements ModelInterface, ArrayAccess, JsonSerializable
     {
         $invalidProperties = [];
 
+        if ($this->container['id'] === null) {
+            $invalidProperties[] = "'id' can't be null";
+        }
+        if ($this->container['name'] === null) {
+            $invalidProperties[] = "'name' can't be null";
+        }
+        if ($this->container['url'] === null) {
+            $invalidProperties[] = "'url' can't be null";
+        }
+        if ($this->container['avatar_url'] === null && !$this->isNullableSetToNull('avatar_url')) {
+            $invalidProperties[] = "'avatar_url' is required";
+        }
         return $invalidProperties;
     }
 
@@ -287,9 +299,9 @@ class ModAuthor implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets id
      *
-     * @return int|null
+     * @return int
      */
-    public function getId(): ?int
+    public function getId(): int
     {
         return $this->container['id'];
     }
@@ -297,11 +309,11 @@ class ModAuthor implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets id
      *
-     * @param int|null $id id
+     * @param int $id id
      *
      * @return $this
      */
-    public function setId(?int $id): static
+    public function setId(int $id): static
     {
         if (is_null($id)) {
             throw new InvalidArgumentException('non-nullable id cannot be null');
@@ -314,9 +326,9 @@ class ModAuthor implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets name
      *
-     * @return string|null
+     * @return string
      */
-    public function getName(): ?string
+    public function getName(): string
     {
         return $this->container['name'];
     }
@@ -324,11 +336,11 @@ class ModAuthor implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets name
      *
-     * @param string|null $name name
+     * @param string $name name
      *
      * @return $this
      */
-    public function setName(?string $name): static
+    public function setName(string $name): static
     {
         if (is_null($name)) {
             throw new InvalidArgumentException('non-nullable name cannot be null');
@@ -341,9 +353,9 @@ class ModAuthor implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets url
      *
-     * @return string|null
+     * @return string
      */
-    public function getUrl(): ?string
+    public function getUrl(): string
     {
         return $this->container['url'];
     }
@@ -351,11 +363,11 @@ class ModAuthor implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets url
      *
-     * @param string|null $url url
+     * @param string $url url
      *
      * @return $this
      */
-    public function setUrl(?string $url): static
+    public function setUrl(string $url): static
     {
         if (is_null($url)) {
             throw new InvalidArgumentException('non-nullable url cannot be null');
@@ -385,7 +397,14 @@ class ModAuthor implements ModelInterface, ArrayAccess, JsonSerializable
     public function setAvatarUrl(?string $avatar_url): static
     {
         if (is_null($avatar_url)) {
-            throw new InvalidArgumentException('non-nullable avatar_url cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'avatar_url');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('avatar_url', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
         $this->container['avatar_url'] = $avatar_url;
 

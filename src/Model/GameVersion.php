@@ -265,6 +265,15 @@ class GameVersion implements ModelInterface, ArrayAccess, JsonSerializable
     {
         $invalidProperties = [];
 
+        if ($this->container['id'] === null) {
+            $invalidProperties[] = "'id' can't be null";
+        }
+        if ($this->container['name'] === null) {
+            $invalidProperties[] = "'name' can't be null";
+        }
+        if ($this->container['slug'] === null) {
+            $invalidProperties[] = "'slug' can't be null";
+        }
         return $invalidProperties;
     }
 
@@ -280,9 +289,9 @@ class GameVersion implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets id
      *
-     * @return int|null
+     * @return int
      */
-    public function getId(): ?int
+    public function getId(): int
     {
         return $this->container['id'];
     }
@@ -290,11 +299,11 @@ class GameVersion implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets id
      *
-     * @param int|null $id id
+     * @param int $id id
      *
      * @return $this
      */
-    public function setId(?int $id): static
+    public function setId(int $id): static
     {
         if (is_null($id)) {
             throw new InvalidArgumentException('non-nullable id cannot be null');
@@ -307,9 +316,9 @@ class GameVersion implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets name
      *
-     * @return string|null
+     * @return string
      */
-    public function getName(): ?string
+    public function getName(): string
     {
         return $this->container['name'];
     }
@@ -317,11 +326,11 @@ class GameVersion implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets name
      *
-     * @param string|null $name name
+     * @param string $name name
      *
      * @return $this
      */
-    public function setName(?string $name): static
+    public function setName(string $name): static
     {
         if (is_null($name)) {
             throw new InvalidArgumentException('non-nullable name cannot be null');
@@ -334,9 +343,9 @@ class GameVersion implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets slug
      *
-     * @return string|null
+     * @return string
      */
-    public function getSlug(): ?string
+    public function getSlug(): string
     {
         return $this->container['slug'];
     }
@@ -344,11 +353,11 @@ class GameVersion implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets slug
      *
-     * @param string|null $slug slug
+     * @param string $slug slug
      *
      * @return $this
      */
-    public function setSlug(?string $slug): static
+    public function setSlug(string $slug): static
     {
         if (is_null($slug)) {
             throw new InvalidArgumentException('non-nullable slug cannot be null');

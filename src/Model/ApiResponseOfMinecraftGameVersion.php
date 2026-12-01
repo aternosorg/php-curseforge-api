@@ -251,6 +251,9 @@ class ApiResponseOfMinecraftGameVersion implements ModelInterface, ArrayAccess, 
     {
         $invalidProperties = [];
 
+        if ($this->container['data'] === null) {
+            $invalidProperties[] = "'data' can't be null";
+        }
         return $invalidProperties;
     }
 
@@ -266,9 +269,9 @@ class ApiResponseOfMinecraftGameVersion implements ModelInterface, ArrayAccess, 
     /**
      * Gets data
      *
-     * @return \Aternos\CurseForgeApi\Model\MinecraftGameVersion|null
+     * @return \Aternos\CurseForgeApi\Model\MinecraftGameVersion
      */
-    public function getData(): ?\Aternos\CurseForgeApi\Model\MinecraftGameVersion
+    public function getData(): \Aternos\CurseForgeApi\Model\MinecraftGameVersion
     {
         return $this->container['data'];
     }
@@ -276,11 +279,11 @@ class ApiResponseOfMinecraftGameVersion implements ModelInterface, ArrayAccess, 
     /**
      * Sets data
      *
-     * @param \Aternos\CurseForgeApi\Model\MinecraftGameVersion|null $data data
+     * @param \Aternos\CurseForgeApi\Model\MinecraftGameVersion $data data
      *
      * @return $this
      */
-    public function setData(?\Aternos\CurseForgeApi\Model\MinecraftGameVersion $data): static
+    public function setData(\Aternos\CurseForgeApi\Model\MinecraftGameVersion $data): static
     {
         if (is_null($data)) {
             throw new InvalidArgumentException('non-nullable data cannot be null');

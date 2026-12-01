@@ -91,7 +91,7 @@ class MinecraftModLoaderIndex implements ModelInterface, ArrayAccess, JsonSerial
         'latest' => false,
         'recommended' => false,
         'date_modified' => false,
-        'type' => false
+        'type' => true
     ];
 
     /**
@@ -286,6 +286,21 @@ class MinecraftModLoaderIndex implements ModelInterface, ArrayAccess, JsonSerial
     {
         $invalidProperties = [];
 
+        if ($this->container['name'] === null) {
+            $invalidProperties[] = "'name' can't be null";
+        }
+        if ($this->container['game_version'] === null) {
+            $invalidProperties[] = "'game_version' can't be null";
+        }
+        if ($this->container['latest'] === null) {
+            $invalidProperties[] = "'latest' can't be null";
+        }
+        if ($this->container['recommended'] === null) {
+            $invalidProperties[] = "'recommended' can't be null";
+        }
+        if ($this->container['date_modified'] === null) {
+            $invalidProperties[] = "'date_modified' can't be null";
+        }
         return $invalidProperties;
     }
 
@@ -301,9 +316,9 @@ class MinecraftModLoaderIndex implements ModelInterface, ArrayAccess, JsonSerial
     /**
      * Gets name
      *
-     * @return string|null
+     * @return string
      */
-    public function getName(): ?string
+    public function getName(): string
     {
         return $this->container['name'];
     }
@@ -311,11 +326,11 @@ class MinecraftModLoaderIndex implements ModelInterface, ArrayAccess, JsonSerial
     /**
      * Sets name
      *
-     * @param string|null $name name
+     * @param string $name name
      *
      * @return $this
      */
-    public function setName(?string $name): static
+    public function setName(string $name): static
     {
         if (is_null($name)) {
             throw new InvalidArgumentException('non-nullable name cannot be null');
@@ -328,9 +343,9 @@ class MinecraftModLoaderIndex implements ModelInterface, ArrayAccess, JsonSerial
     /**
      * Gets game_version
      *
-     * @return string|null
+     * @return string
      */
-    public function getGameVersion(): ?string
+    public function getGameVersion(): string
     {
         return $this->container['game_version'];
     }
@@ -338,11 +353,11 @@ class MinecraftModLoaderIndex implements ModelInterface, ArrayAccess, JsonSerial
     /**
      * Sets game_version
      *
-     * @param string|null $game_version game_version
+     * @param string $game_version game_version
      *
      * @return $this
      */
-    public function setGameVersion(?string $game_version): static
+    public function setGameVersion(string $game_version): static
     {
         if (is_null($game_version)) {
             throw new InvalidArgumentException('non-nullable game_version cannot be null');
@@ -355,9 +370,9 @@ class MinecraftModLoaderIndex implements ModelInterface, ArrayAccess, JsonSerial
     /**
      * Gets latest
      *
-     * @return bool|null
+     * @return bool
      */
-    public function getLatest(): ?bool
+    public function getLatest(): bool
     {
         return $this->container['latest'];
     }
@@ -365,11 +380,11 @@ class MinecraftModLoaderIndex implements ModelInterface, ArrayAccess, JsonSerial
     /**
      * Sets latest
      *
-     * @param bool|null $latest latest
+     * @param bool $latest latest
      *
      * @return $this
      */
-    public function setLatest(?bool $latest): static
+    public function setLatest(bool $latest): static
     {
         if (is_null($latest)) {
             throw new InvalidArgumentException('non-nullable latest cannot be null');
@@ -382,9 +397,9 @@ class MinecraftModLoaderIndex implements ModelInterface, ArrayAccess, JsonSerial
     /**
      * Gets recommended
      *
-     * @return bool|null
+     * @return bool
      */
-    public function getRecommended(): ?bool
+    public function getRecommended(): bool
     {
         return $this->container['recommended'];
     }
@@ -392,11 +407,11 @@ class MinecraftModLoaderIndex implements ModelInterface, ArrayAccess, JsonSerial
     /**
      * Sets recommended
      *
-     * @param bool|null $recommended recommended
+     * @param bool $recommended recommended
      *
      * @return $this
      */
-    public function setRecommended(?bool $recommended): static
+    public function setRecommended(bool $recommended): static
     {
         if (is_null($recommended)) {
             throw new InvalidArgumentException('non-nullable recommended cannot be null');
@@ -409,9 +424,9 @@ class MinecraftModLoaderIndex implements ModelInterface, ArrayAccess, JsonSerial
     /**
      * Gets date_modified
      *
-     * @return \DateTime|null
+     * @return \DateTime
      */
-    public function getDateModified(): ?\DateTime
+    public function getDateModified(): \DateTime
     {
         return $this->container['date_modified'];
     }
@@ -419,11 +434,11 @@ class MinecraftModLoaderIndex implements ModelInterface, ArrayAccess, JsonSerial
     /**
      * Sets date_modified
      *
-     * @param \DateTime|null $date_modified date_modified
+     * @param \DateTime $date_modified date_modified
      *
      * @return $this
      */
-    public function setDateModified(?\DateTime $date_modified): static
+    public function setDateModified(\DateTime $date_modified): static
     {
         if (is_null($date_modified)) {
             throw new InvalidArgumentException('non-nullable date_modified cannot be null');
@@ -453,7 +468,14 @@ class MinecraftModLoaderIndex implements ModelInterface, ArrayAccess, JsonSerial
     public function setType(?\Aternos\CurseForgeApi\Model\ModLoaderType $type): static
     {
         if (is_null($type)) {
-            throw new InvalidArgumentException('non-nullable type cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'type');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('type', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
         $this->container['type'] = $type;
 

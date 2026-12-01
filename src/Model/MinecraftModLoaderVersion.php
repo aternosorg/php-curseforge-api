@@ -141,11 +141,11 @@ class MinecraftModLoaderVersion implements ModelInterface, ArrayAccess, JsonSeri
         'recommended' => false,
         'approved' => false,
         'date_modified' => false,
-        'maven_version_string' => false,
-        'version_json' => false,
-        'libraries_install_location' => false,
+        'maven_version_string' => true,
+        'version_json' => true,
+        'libraries_install_location' => true,
         'minecraft_version' => false,
-        'additional_files_json' => false,
+        'additional_files_json' => true,
         'mod_loader_game_version_id' => false,
         'mod_loader_game_version_type_id' => false,
         'mod_loader_game_version_status' => false,
@@ -154,7 +154,7 @@ class MinecraftModLoaderVersion implements ModelInterface, ArrayAccess, JsonSeri
         'mc_game_version_type_id' => false,
         'mc_game_version_status' => false,
         'mc_game_version_type_status' => false,
-        'install_profile_json' => false
+        'install_profile_json' => true
     ];
 
     /**
@@ -433,6 +433,87 @@ class MinecraftModLoaderVersion implements ModelInterface, ArrayAccess, JsonSeri
     {
         $invalidProperties = [];
 
+        if ($this->container['id'] === null) {
+            $invalidProperties[] = "'id' can't be null";
+        }
+        if ($this->container['game_version_id'] === null) {
+            $invalidProperties[] = "'game_version_id' can't be null";
+        }
+        if ($this->container['minecraft_game_version_id'] === null) {
+            $invalidProperties[] = "'minecraft_game_version_id' can't be null";
+        }
+        if ($this->container['forge_version'] === null) {
+            $invalidProperties[] = "'forge_version' can't be null";
+        }
+        if ($this->container['name'] === null) {
+            $invalidProperties[] = "'name' can't be null";
+        }
+        if ($this->container['type'] === null) {
+            $invalidProperties[] = "'type' can't be null";
+        }
+        if ($this->container['download_url'] === null) {
+            $invalidProperties[] = "'download_url' can't be null";
+        }
+        if ($this->container['filename'] === null) {
+            $invalidProperties[] = "'filename' can't be null";
+        }
+        if ($this->container['install_method'] === null) {
+            $invalidProperties[] = "'install_method' can't be null";
+        }
+        if ($this->container['latest'] === null) {
+            $invalidProperties[] = "'latest' can't be null";
+        }
+        if ($this->container['recommended'] === null) {
+            $invalidProperties[] = "'recommended' can't be null";
+        }
+        if ($this->container['approved'] === null) {
+            $invalidProperties[] = "'approved' can't be null";
+        }
+        if ($this->container['date_modified'] === null) {
+            $invalidProperties[] = "'date_modified' can't be null";
+        }
+        if ($this->container['maven_version_string'] === null && !$this->isNullableSetToNull('maven_version_string')) {
+            $invalidProperties[] = "'maven_version_string' is required";
+        }
+        if ($this->container['version_json'] === null && !$this->isNullableSetToNull('version_json')) {
+            $invalidProperties[] = "'version_json' is required";
+        }
+        if ($this->container['libraries_install_location'] === null && !$this->isNullableSetToNull('libraries_install_location')) {
+            $invalidProperties[] = "'libraries_install_location' is required";
+        }
+        if ($this->container['minecraft_version'] === null) {
+            $invalidProperties[] = "'minecraft_version' can't be null";
+        }
+        if ($this->container['additional_files_json'] === null && !$this->isNullableSetToNull('additional_files_json')) {
+            $invalidProperties[] = "'additional_files_json' is required";
+        }
+        if ($this->container['mod_loader_game_version_id'] === null) {
+            $invalidProperties[] = "'mod_loader_game_version_id' can't be null";
+        }
+        if ($this->container['mod_loader_game_version_type_id'] === null) {
+            $invalidProperties[] = "'mod_loader_game_version_type_id' can't be null";
+        }
+        if ($this->container['mod_loader_game_version_status'] === null) {
+            $invalidProperties[] = "'mod_loader_game_version_status' can't be null";
+        }
+        if ($this->container['mod_loader_game_version_type_status'] === null) {
+            $invalidProperties[] = "'mod_loader_game_version_type_status' can't be null";
+        }
+        if ($this->container['mc_game_version_id'] === null) {
+            $invalidProperties[] = "'mc_game_version_id' can't be null";
+        }
+        if ($this->container['mc_game_version_type_id'] === null) {
+            $invalidProperties[] = "'mc_game_version_type_id' can't be null";
+        }
+        if ($this->container['mc_game_version_status'] === null) {
+            $invalidProperties[] = "'mc_game_version_status' can't be null";
+        }
+        if ($this->container['mc_game_version_type_status'] === null) {
+            $invalidProperties[] = "'mc_game_version_type_status' can't be null";
+        }
+        if ($this->container['install_profile_json'] === null && !$this->isNullableSetToNull('install_profile_json')) {
+            $invalidProperties[] = "'install_profile_json' is required";
+        }
         return $invalidProperties;
     }
 
@@ -448,9 +529,9 @@ class MinecraftModLoaderVersion implements ModelInterface, ArrayAccess, JsonSeri
     /**
      * Gets id
      *
-     * @return int|null
+     * @return int
      */
-    public function getId(): ?int
+    public function getId(): int
     {
         return $this->container['id'];
     }
@@ -458,11 +539,11 @@ class MinecraftModLoaderVersion implements ModelInterface, ArrayAccess, JsonSeri
     /**
      * Sets id
      *
-     * @param int|null $id id
+     * @param int $id id
      *
      * @return $this
      */
-    public function setId(?int $id): static
+    public function setId(int $id): static
     {
         if (is_null($id)) {
             throw new InvalidArgumentException('non-nullable id cannot be null');
@@ -475,9 +556,9 @@ class MinecraftModLoaderVersion implements ModelInterface, ArrayAccess, JsonSeri
     /**
      * Gets game_version_id
      *
-     * @return int|null
+     * @return int
      */
-    public function getGameVersionId(): ?int
+    public function getGameVersionId(): int
     {
         return $this->container['game_version_id'];
     }
@@ -485,11 +566,11 @@ class MinecraftModLoaderVersion implements ModelInterface, ArrayAccess, JsonSeri
     /**
      * Sets game_version_id
      *
-     * @param int|null $game_version_id game_version_id
+     * @param int $game_version_id game_version_id
      *
      * @return $this
      */
-    public function setGameVersionId(?int $game_version_id): static
+    public function setGameVersionId(int $game_version_id): static
     {
         if (is_null($game_version_id)) {
             throw new InvalidArgumentException('non-nullable game_version_id cannot be null');
@@ -502,9 +583,9 @@ class MinecraftModLoaderVersion implements ModelInterface, ArrayAccess, JsonSeri
     /**
      * Gets minecraft_game_version_id
      *
-     * @return int|null
+     * @return int
      */
-    public function getMinecraftGameVersionId(): ?int
+    public function getMinecraftGameVersionId(): int
     {
         return $this->container['minecraft_game_version_id'];
     }
@@ -512,11 +593,11 @@ class MinecraftModLoaderVersion implements ModelInterface, ArrayAccess, JsonSeri
     /**
      * Sets minecraft_game_version_id
      *
-     * @param int|null $minecraft_game_version_id minecraft_game_version_id
+     * @param int $minecraft_game_version_id minecraft_game_version_id
      *
      * @return $this
      */
-    public function setMinecraftGameVersionId(?int $minecraft_game_version_id): static
+    public function setMinecraftGameVersionId(int $minecraft_game_version_id): static
     {
         if (is_null($minecraft_game_version_id)) {
             throw new InvalidArgumentException('non-nullable minecraft_game_version_id cannot be null');
@@ -529,9 +610,9 @@ class MinecraftModLoaderVersion implements ModelInterface, ArrayAccess, JsonSeri
     /**
      * Gets forge_version
      *
-     * @return string|null
+     * @return string
      */
-    public function getForgeVersion(): ?string
+    public function getForgeVersion(): string
     {
         return $this->container['forge_version'];
     }
@@ -539,11 +620,11 @@ class MinecraftModLoaderVersion implements ModelInterface, ArrayAccess, JsonSeri
     /**
      * Sets forge_version
      *
-     * @param string|null $forge_version forge_version
+     * @param string $forge_version forge_version
      *
      * @return $this
      */
-    public function setForgeVersion(?string $forge_version): static
+    public function setForgeVersion(string $forge_version): static
     {
         if (is_null($forge_version)) {
             throw new InvalidArgumentException('non-nullable forge_version cannot be null');
@@ -556,9 +637,9 @@ class MinecraftModLoaderVersion implements ModelInterface, ArrayAccess, JsonSeri
     /**
      * Gets name
      *
-     * @return string|null
+     * @return string
      */
-    public function getName(): ?string
+    public function getName(): string
     {
         return $this->container['name'];
     }
@@ -566,11 +647,11 @@ class MinecraftModLoaderVersion implements ModelInterface, ArrayAccess, JsonSeri
     /**
      * Sets name
      *
-     * @param string|null $name name
+     * @param string $name name
      *
      * @return $this
      */
-    public function setName(?string $name): static
+    public function setName(string $name): static
     {
         if (is_null($name)) {
             throw new InvalidArgumentException('non-nullable name cannot be null');
@@ -583,9 +664,9 @@ class MinecraftModLoaderVersion implements ModelInterface, ArrayAccess, JsonSeri
     /**
      * Gets type
      *
-     * @return \Aternos\CurseForgeApi\Model\ModLoaderType|null
+     * @return \Aternos\CurseForgeApi\Model\ModLoaderType
      */
-    public function getType(): ?\Aternos\CurseForgeApi\Model\ModLoaderType
+    public function getType(): \Aternos\CurseForgeApi\Model\ModLoaderType
     {
         return $this->container['type'];
     }
@@ -593,11 +674,11 @@ class MinecraftModLoaderVersion implements ModelInterface, ArrayAccess, JsonSeri
     /**
      * Sets type
      *
-     * @param \Aternos\CurseForgeApi\Model\ModLoaderType|null $type type
+     * @param \Aternos\CurseForgeApi\Model\ModLoaderType $type type
      *
      * @return $this
      */
-    public function setType(?\Aternos\CurseForgeApi\Model\ModLoaderType $type): static
+    public function setType(\Aternos\CurseForgeApi\Model\ModLoaderType $type): static
     {
         if (is_null($type)) {
             throw new InvalidArgumentException('non-nullable type cannot be null');
@@ -610,9 +691,9 @@ class MinecraftModLoaderVersion implements ModelInterface, ArrayAccess, JsonSeri
     /**
      * Gets download_url
      *
-     * @return string|null
+     * @return string
      */
-    public function getDownloadUrl(): ?string
+    public function getDownloadUrl(): string
     {
         return $this->container['download_url'];
     }
@@ -620,11 +701,11 @@ class MinecraftModLoaderVersion implements ModelInterface, ArrayAccess, JsonSeri
     /**
      * Sets download_url
      *
-     * @param string|null $download_url download_url
+     * @param string $download_url download_url
      *
      * @return $this
      */
-    public function setDownloadUrl(?string $download_url): static
+    public function setDownloadUrl(string $download_url): static
     {
         if (is_null($download_url)) {
             throw new InvalidArgumentException('non-nullable download_url cannot be null');
@@ -637,9 +718,9 @@ class MinecraftModLoaderVersion implements ModelInterface, ArrayAccess, JsonSeri
     /**
      * Gets filename
      *
-     * @return string|null
+     * @return string
      */
-    public function getFilename(): ?string
+    public function getFilename(): string
     {
         return $this->container['filename'];
     }
@@ -647,11 +728,11 @@ class MinecraftModLoaderVersion implements ModelInterface, ArrayAccess, JsonSeri
     /**
      * Sets filename
      *
-     * @param string|null $filename filename
+     * @param string $filename filename
      *
      * @return $this
      */
-    public function setFilename(?string $filename): static
+    public function setFilename(string $filename): static
     {
         if (is_null($filename)) {
             throw new InvalidArgumentException('non-nullable filename cannot be null');
@@ -664,9 +745,9 @@ class MinecraftModLoaderVersion implements ModelInterface, ArrayAccess, JsonSeri
     /**
      * Gets install_method
      *
-     * @return \Aternos\CurseForgeApi\Model\ModLoaderInstallMethod|null
+     * @return \Aternos\CurseForgeApi\Model\ModLoaderInstallMethod
      */
-    public function getInstallMethod(): ?\Aternos\CurseForgeApi\Model\ModLoaderInstallMethod
+    public function getInstallMethod(): \Aternos\CurseForgeApi\Model\ModLoaderInstallMethod
     {
         return $this->container['install_method'];
     }
@@ -674,11 +755,11 @@ class MinecraftModLoaderVersion implements ModelInterface, ArrayAccess, JsonSeri
     /**
      * Sets install_method
      *
-     * @param \Aternos\CurseForgeApi\Model\ModLoaderInstallMethod|null $install_method install_method
+     * @param \Aternos\CurseForgeApi\Model\ModLoaderInstallMethod $install_method install_method
      *
      * @return $this
      */
-    public function setInstallMethod(?\Aternos\CurseForgeApi\Model\ModLoaderInstallMethod $install_method): static
+    public function setInstallMethod(\Aternos\CurseForgeApi\Model\ModLoaderInstallMethod $install_method): static
     {
         if (is_null($install_method)) {
             throw new InvalidArgumentException('non-nullable install_method cannot be null');
@@ -691,9 +772,9 @@ class MinecraftModLoaderVersion implements ModelInterface, ArrayAccess, JsonSeri
     /**
      * Gets latest
      *
-     * @return bool|null
+     * @return bool
      */
-    public function getLatest(): ?bool
+    public function getLatest(): bool
     {
         return $this->container['latest'];
     }
@@ -701,11 +782,11 @@ class MinecraftModLoaderVersion implements ModelInterface, ArrayAccess, JsonSeri
     /**
      * Sets latest
      *
-     * @param bool|null $latest latest
+     * @param bool $latest latest
      *
      * @return $this
      */
-    public function setLatest(?bool $latest): static
+    public function setLatest(bool $latest): static
     {
         if (is_null($latest)) {
             throw new InvalidArgumentException('non-nullable latest cannot be null');
@@ -718,9 +799,9 @@ class MinecraftModLoaderVersion implements ModelInterface, ArrayAccess, JsonSeri
     /**
      * Gets recommended
      *
-     * @return bool|null
+     * @return bool
      */
-    public function getRecommended(): ?bool
+    public function getRecommended(): bool
     {
         return $this->container['recommended'];
     }
@@ -728,11 +809,11 @@ class MinecraftModLoaderVersion implements ModelInterface, ArrayAccess, JsonSeri
     /**
      * Sets recommended
      *
-     * @param bool|null $recommended recommended
+     * @param bool $recommended recommended
      *
      * @return $this
      */
-    public function setRecommended(?bool $recommended): static
+    public function setRecommended(bool $recommended): static
     {
         if (is_null($recommended)) {
             throw new InvalidArgumentException('non-nullable recommended cannot be null');
@@ -745,9 +826,9 @@ class MinecraftModLoaderVersion implements ModelInterface, ArrayAccess, JsonSeri
     /**
      * Gets approved
      *
-     * @return bool|null
+     * @return bool
      */
-    public function getApproved(): ?bool
+    public function getApproved(): bool
     {
         return $this->container['approved'];
     }
@@ -755,11 +836,11 @@ class MinecraftModLoaderVersion implements ModelInterface, ArrayAccess, JsonSeri
     /**
      * Sets approved
      *
-     * @param bool|null $approved approved
+     * @param bool $approved approved
      *
      * @return $this
      */
-    public function setApproved(?bool $approved): static
+    public function setApproved(bool $approved): static
     {
         if (is_null($approved)) {
             throw new InvalidArgumentException('non-nullable approved cannot be null');
@@ -772,9 +853,9 @@ class MinecraftModLoaderVersion implements ModelInterface, ArrayAccess, JsonSeri
     /**
      * Gets date_modified
      *
-     * @return \DateTime|null
+     * @return \DateTime
      */
-    public function getDateModified(): ?\DateTime
+    public function getDateModified(): \DateTime
     {
         return $this->container['date_modified'];
     }
@@ -782,11 +863,11 @@ class MinecraftModLoaderVersion implements ModelInterface, ArrayAccess, JsonSeri
     /**
      * Sets date_modified
      *
-     * @param \DateTime|null $date_modified date_modified
+     * @param \DateTime $date_modified date_modified
      *
      * @return $this
      */
-    public function setDateModified(?\DateTime $date_modified): static
+    public function setDateModified(\DateTime $date_modified): static
     {
         if (is_null($date_modified)) {
             throw new InvalidArgumentException('non-nullable date_modified cannot be null');
@@ -816,7 +897,14 @@ class MinecraftModLoaderVersion implements ModelInterface, ArrayAccess, JsonSeri
     public function setMavenVersionString(?string $maven_version_string): static
     {
         if (is_null($maven_version_string)) {
-            throw new InvalidArgumentException('non-nullable maven_version_string cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'maven_version_string');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('maven_version_string', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
         $this->container['maven_version_string'] = $maven_version_string;
 
@@ -843,7 +931,14 @@ class MinecraftModLoaderVersion implements ModelInterface, ArrayAccess, JsonSeri
     public function setVersionJson(?string $version_json): static
     {
         if (is_null($version_json)) {
-            throw new InvalidArgumentException('non-nullable version_json cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'version_json');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('version_json', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
         $this->container['version_json'] = $version_json;
 
@@ -870,7 +965,14 @@ class MinecraftModLoaderVersion implements ModelInterface, ArrayAccess, JsonSeri
     public function setLibrariesInstallLocation(?string $libraries_install_location): static
     {
         if (is_null($libraries_install_location)) {
-            throw new InvalidArgumentException('non-nullable libraries_install_location cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'libraries_install_location');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('libraries_install_location', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
         $this->container['libraries_install_location'] = $libraries_install_location;
 
@@ -880,9 +982,9 @@ class MinecraftModLoaderVersion implements ModelInterface, ArrayAccess, JsonSeri
     /**
      * Gets minecraft_version
      *
-     * @return string|null
+     * @return string
      */
-    public function getMinecraftVersion(): ?string
+    public function getMinecraftVersion(): string
     {
         return $this->container['minecraft_version'];
     }
@@ -890,11 +992,11 @@ class MinecraftModLoaderVersion implements ModelInterface, ArrayAccess, JsonSeri
     /**
      * Sets minecraft_version
      *
-     * @param string|null $minecraft_version minecraft_version
+     * @param string $minecraft_version minecraft_version
      *
      * @return $this
      */
-    public function setMinecraftVersion(?string $minecraft_version): static
+    public function setMinecraftVersion(string $minecraft_version): static
     {
         if (is_null($minecraft_version)) {
             throw new InvalidArgumentException('non-nullable minecraft_version cannot be null');
@@ -924,7 +1026,14 @@ class MinecraftModLoaderVersion implements ModelInterface, ArrayAccess, JsonSeri
     public function setAdditionalFilesJson(?string $additional_files_json): static
     {
         if (is_null($additional_files_json)) {
-            throw new InvalidArgumentException('non-nullable additional_files_json cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'additional_files_json');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('additional_files_json', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
         $this->container['additional_files_json'] = $additional_files_json;
 
@@ -934,9 +1043,9 @@ class MinecraftModLoaderVersion implements ModelInterface, ArrayAccess, JsonSeri
     /**
      * Gets mod_loader_game_version_id
      *
-     * @return int|null
+     * @return int
      */
-    public function getModLoaderGameVersionId(): ?int
+    public function getModLoaderGameVersionId(): int
     {
         return $this->container['mod_loader_game_version_id'];
     }
@@ -944,11 +1053,11 @@ class MinecraftModLoaderVersion implements ModelInterface, ArrayAccess, JsonSeri
     /**
      * Sets mod_loader_game_version_id
      *
-     * @param int|null $mod_loader_game_version_id mod_loader_game_version_id
+     * @param int $mod_loader_game_version_id mod_loader_game_version_id
      *
      * @return $this
      */
-    public function setModLoaderGameVersionId(?int $mod_loader_game_version_id): static
+    public function setModLoaderGameVersionId(int $mod_loader_game_version_id): static
     {
         if (is_null($mod_loader_game_version_id)) {
             throw new InvalidArgumentException('non-nullable mod_loader_game_version_id cannot be null');
@@ -961,9 +1070,9 @@ class MinecraftModLoaderVersion implements ModelInterface, ArrayAccess, JsonSeri
     /**
      * Gets mod_loader_game_version_type_id
      *
-     * @return int|null
+     * @return int
      */
-    public function getModLoaderGameVersionTypeId(): ?int
+    public function getModLoaderGameVersionTypeId(): int
     {
         return $this->container['mod_loader_game_version_type_id'];
     }
@@ -971,11 +1080,11 @@ class MinecraftModLoaderVersion implements ModelInterface, ArrayAccess, JsonSeri
     /**
      * Sets mod_loader_game_version_type_id
      *
-     * @param int|null $mod_loader_game_version_type_id mod_loader_game_version_type_id
+     * @param int $mod_loader_game_version_type_id mod_loader_game_version_type_id
      *
      * @return $this
      */
-    public function setModLoaderGameVersionTypeId(?int $mod_loader_game_version_type_id): static
+    public function setModLoaderGameVersionTypeId(int $mod_loader_game_version_type_id): static
     {
         if (is_null($mod_loader_game_version_type_id)) {
             throw new InvalidArgumentException('non-nullable mod_loader_game_version_type_id cannot be null');
@@ -988,9 +1097,9 @@ class MinecraftModLoaderVersion implements ModelInterface, ArrayAccess, JsonSeri
     /**
      * Gets mod_loader_game_version_status
      *
-     * @return \Aternos\CurseForgeApi\Model\GameVersionStatus|null
+     * @return \Aternos\CurseForgeApi\Model\GameVersionStatus
      */
-    public function getModLoaderGameVersionStatus(): ?\Aternos\CurseForgeApi\Model\GameVersionStatus
+    public function getModLoaderGameVersionStatus(): \Aternos\CurseForgeApi\Model\GameVersionStatus
     {
         return $this->container['mod_loader_game_version_status'];
     }
@@ -998,11 +1107,11 @@ class MinecraftModLoaderVersion implements ModelInterface, ArrayAccess, JsonSeri
     /**
      * Sets mod_loader_game_version_status
      *
-     * @param \Aternos\CurseForgeApi\Model\GameVersionStatus|null $mod_loader_game_version_status mod_loader_game_version_status
+     * @param \Aternos\CurseForgeApi\Model\GameVersionStatus $mod_loader_game_version_status mod_loader_game_version_status
      *
      * @return $this
      */
-    public function setModLoaderGameVersionStatus(?\Aternos\CurseForgeApi\Model\GameVersionStatus $mod_loader_game_version_status): static
+    public function setModLoaderGameVersionStatus(\Aternos\CurseForgeApi\Model\GameVersionStatus $mod_loader_game_version_status): static
     {
         if (is_null($mod_loader_game_version_status)) {
             throw new InvalidArgumentException('non-nullable mod_loader_game_version_status cannot be null');
@@ -1015,9 +1124,9 @@ class MinecraftModLoaderVersion implements ModelInterface, ArrayAccess, JsonSeri
     /**
      * Gets mod_loader_game_version_type_status
      *
-     * @return \Aternos\CurseForgeApi\Model\GameVersionTypeStatus|null
+     * @return \Aternos\CurseForgeApi\Model\GameVersionTypeStatus
      */
-    public function getModLoaderGameVersionTypeStatus(): ?\Aternos\CurseForgeApi\Model\GameVersionTypeStatus
+    public function getModLoaderGameVersionTypeStatus(): \Aternos\CurseForgeApi\Model\GameVersionTypeStatus
     {
         return $this->container['mod_loader_game_version_type_status'];
     }
@@ -1025,11 +1134,11 @@ class MinecraftModLoaderVersion implements ModelInterface, ArrayAccess, JsonSeri
     /**
      * Sets mod_loader_game_version_type_status
      *
-     * @param \Aternos\CurseForgeApi\Model\GameVersionTypeStatus|null $mod_loader_game_version_type_status mod_loader_game_version_type_status
+     * @param \Aternos\CurseForgeApi\Model\GameVersionTypeStatus $mod_loader_game_version_type_status mod_loader_game_version_type_status
      *
      * @return $this
      */
-    public function setModLoaderGameVersionTypeStatus(?\Aternos\CurseForgeApi\Model\GameVersionTypeStatus $mod_loader_game_version_type_status): static
+    public function setModLoaderGameVersionTypeStatus(\Aternos\CurseForgeApi\Model\GameVersionTypeStatus $mod_loader_game_version_type_status): static
     {
         if (is_null($mod_loader_game_version_type_status)) {
             throw new InvalidArgumentException('non-nullable mod_loader_game_version_type_status cannot be null');
@@ -1042,9 +1151,9 @@ class MinecraftModLoaderVersion implements ModelInterface, ArrayAccess, JsonSeri
     /**
      * Gets mc_game_version_id
      *
-     * @return int|null
+     * @return int
      */
-    public function getMcGameVersionId(): ?int
+    public function getMcGameVersionId(): int
     {
         return $this->container['mc_game_version_id'];
     }
@@ -1052,11 +1161,11 @@ class MinecraftModLoaderVersion implements ModelInterface, ArrayAccess, JsonSeri
     /**
      * Sets mc_game_version_id
      *
-     * @param int|null $mc_game_version_id mc_game_version_id
+     * @param int $mc_game_version_id mc_game_version_id
      *
      * @return $this
      */
-    public function setMcGameVersionId(?int $mc_game_version_id): static
+    public function setMcGameVersionId(int $mc_game_version_id): static
     {
         if (is_null($mc_game_version_id)) {
             throw new InvalidArgumentException('non-nullable mc_game_version_id cannot be null');
@@ -1069,9 +1178,9 @@ class MinecraftModLoaderVersion implements ModelInterface, ArrayAccess, JsonSeri
     /**
      * Gets mc_game_version_type_id
      *
-     * @return int|null
+     * @return int
      */
-    public function getMcGameVersionTypeId(): ?int
+    public function getMcGameVersionTypeId(): int
     {
         return $this->container['mc_game_version_type_id'];
     }
@@ -1079,11 +1188,11 @@ class MinecraftModLoaderVersion implements ModelInterface, ArrayAccess, JsonSeri
     /**
      * Sets mc_game_version_type_id
      *
-     * @param int|null $mc_game_version_type_id mc_game_version_type_id
+     * @param int $mc_game_version_type_id mc_game_version_type_id
      *
      * @return $this
      */
-    public function setMcGameVersionTypeId(?int $mc_game_version_type_id): static
+    public function setMcGameVersionTypeId(int $mc_game_version_type_id): static
     {
         if (is_null($mc_game_version_type_id)) {
             throw new InvalidArgumentException('non-nullable mc_game_version_type_id cannot be null');
@@ -1096,9 +1205,9 @@ class MinecraftModLoaderVersion implements ModelInterface, ArrayAccess, JsonSeri
     /**
      * Gets mc_game_version_status
      *
-     * @return \Aternos\CurseForgeApi\Model\GameVersionStatus|null
+     * @return \Aternos\CurseForgeApi\Model\GameVersionStatus
      */
-    public function getMcGameVersionStatus(): ?\Aternos\CurseForgeApi\Model\GameVersionStatus
+    public function getMcGameVersionStatus(): \Aternos\CurseForgeApi\Model\GameVersionStatus
     {
         return $this->container['mc_game_version_status'];
     }
@@ -1106,11 +1215,11 @@ class MinecraftModLoaderVersion implements ModelInterface, ArrayAccess, JsonSeri
     /**
      * Sets mc_game_version_status
      *
-     * @param \Aternos\CurseForgeApi\Model\GameVersionStatus|null $mc_game_version_status mc_game_version_status
+     * @param \Aternos\CurseForgeApi\Model\GameVersionStatus $mc_game_version_status mc_game_version_status
      *
      * @return $this
      */
-    public function setMcGameVersionStatus(?\Aternos\CurseForgeApi\Model\GameVersionStatus $mc_game_version_status): static
+    public function setMcGameVersionStatus(\Aternos\CurseForgeApi\Model\GameVersionStatus $mc_game_version_status): static
     {
         if (is_null($mc_game_version_status)) {
             throw new InvalidArgumentException('non-nullable mc_game_version_status cannot be null');
@@ -1123,9 +1232,9 @@ class MinecraftModLoaderVersion implements ModelInterface, ArrayAccess, JsonSeri
     /**
      * Gets mc_game_version_type_status
      *
-     * @return \Aternos\CurseForgeApi\Model\GameVersionTypeStatus|null
+     * @return \Aternos\CurseForgeApi\Model\GameVersionTypeStatus
      */
-    public function getMcGameVersionTypeStatus(): ?\Aternos\CurseForgeApi\Model\GameVersionTypeStatus
+    public function getMcGameVersionTypeStatus(): \Aternos\CurseForgeApi\Model\GameVersionTypeStatus
     {
         return $this->container['mc_game_version_type_status'];
     }
@@ -1133,11 +1242,11 @@ class MinecraftModLoaderVersion implements ModelInterface, ArrayAccess, JsonSeri
     /**
      * Sets mc_game_version_type_status
      *
-     * @param \Aternos\CurseForgeApi\Model\GameVersionTypeStatus|null $mc_game_version_type_status mc_game_version_type_status
+     * @param \Aternos\CurseForgeApi\Model\GameVersionTypeStatus $mc_game_version_type_status mc_game_version_type_status
      *
      * @return $this
      */
-    public function setMcGameVersionTypeStatus(?\Aternos\CurseForgeApi\Model\GameVersionTypeStatus $mc_game_version_type_status): static
+    public function setMcGameVersionTypeStatus(\Aternos\CurseForgeApi\Model\GameVersionTypeStatus $mc_game_version_type_status): static
     {
         if (is_null($mc_game_version_type_status)) {
             throw new InvalidArgumentException('non-nullable mc_game_version_type_status cannot be null');
@@ -1167,7 +1276,14 @@ class MinecraftModLoaderVersion implements ModelInterface, ArrayAccess, JsonSeri
     public function setInstallProfileJson(?string $install_profile_json): static
     {
         if (is_null($install_profile_json)) {
-            throw new InvalidArgumentException('non-nullable install_profile_json cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'install_profile_json');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('install_profile_json', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
         $this->container['install_profile_json'] = $install_profile_json;
 

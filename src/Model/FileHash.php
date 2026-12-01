@@ -258,6 +258,12 @@ class FileHash implements ModelInterface, ArrayAccess, JsonSerializable
     {
         $invalidProperties = [];
 
+        if ($this->container['value'] === null) {
+            $invalidProperties[] = "'value' can't be null";
+        }
+        if ($this->container['algo'] === null) {
+            $invalidProperties[] = "'algo' can't be null";
+        }
         return $invalidProperties;
     }
 
@@ -273,9 +279,9 @@ class FileHash implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets value
      *
-     * @return string|null
+     * @return string
      */
-    public function getValue(): ?string
+    public function getValue(): string
     {
         return $this->container['value'];
     }
@@ -283,11 +289,11 @@ class FileHash implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets value
      *
-     * @param string|null $value value
+     * @param string $value value
      *
      * @return $this
      */
-    public function setValue(?string $value): static
+    public function setValue(string $value): static
     {
         if (is_null($value)) {
             throw new InvalidArgumentException('non-nullable value cannot be null');
@@ -300,9 +306,9 @@ class FileHash implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets algo
      *
-     * @return \Aternos\CurseForgeApi\Model\HashAlgo|null
+     * @return \Aternos\CurseForgeApi\Model\HashAlgo
      */
-    public function getAlgo(): ?\Aternos\CurseForgeApi\Model\HashAlgo
+    public function getAlgo(): \Aternos\CurseForgeApi\Model\HashAlgo
     {
         return $this->container['algo'];
     }
@@ -310,11 +316,11 @@ class FileHash implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets algo
      *
-     * @param \Aternos\CurseForgeApi\Model\HashAlgo|null $algo algo
+     * @param \Aternos\CurseForgeApi\Model\HashAlgo $algo algo
      *
      * @return $this
      */
-    public function setAlgo(?\Aternos\CurseForgeApi\Model\HashAlgo $algo): static
+    public function setAlgo(\Aternos\CurseForgeApi\Model\HashAlgo $algo): static
     {
         if (is_null($algo)) {
             throw new InvalidArgumentException('non-nullable algo cannot be null');

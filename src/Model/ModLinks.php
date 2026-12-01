@@ -84,9 +84,9 @@ class ModLinks implements ModelInterface, ArrayAccess, JsonSerializable
      */
     protected static array $openAPINullables = [
         'website_url' => false,
-        'wiki_url' => false,
-        'issues_url' => false,
-        'source_url' => false
+        'wiki_url' => true,
+        'issues_url' => true,
+        'source_url' => true
     ];
 
     /**
@@ -273,6 +273,18 @@ class ModLinks implements ModelInterface, ArrayAccess, JsonSerializable
     {
         $invalidProperties = [];
 
+        if ($this->container['website_url'] === null) {
+            $invalidProperties[] = "'website_url' can't be null";
+        }
+        if ($this->container['wiki_url'] === null && !$this->isNullableSetToNull('wiki_url')) {
+            $invalidProperties[] = "'wiki_url' is required";
+        }
+        if ($this->container['issues_url'] === null && !$this->isNullableSetToNull('issues_url')) {
+            $invalidProperties[] = "'issues_url' is required";
+        }
+        if ($this->container['source_url'] === null && !$this->isNullableSetToNull('source_url')) {
+            $invalidProperties[] = "'source_url' is required";
+        }
         return $invalidProperties;
     }
 
@@ -288,9 +300,9 @@ class ModLinks implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets website_url
      *
-     * @return string|null
+     * @return string
      */
-    public function getWebsiteUrl(): ?string
+    public function getWebsiteUrl(): string
     {
         return $this->container['website_url'];
     }
@@ -298,11 +310,11 @@ class ModLinks implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets website_url
      *
-     * @param string|null $website_url website_url
+     * @param string $website_url website_url
      *
      * @return $this
      */
-    public function setWebsiteUrl(?string $website_url): static
+    public function setWebsiteUrl(string $website_url): static
     {
         if (is_null($website_url)) {
             throw new InvalidArgumentException('non-nullable website_url cannot be null');
@@ -332,7 +344,14 @@ class ModLinks implements ModelInterface, ArrayAccess, JsonSerializable
     public function setWikiUrl(?string $wiki_url): static
     {
         if (is_null($wiki_url)) {
-            throw new InvalidArgumentException('non-nullable wiki_url cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'wiki_url');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('wiki_url', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
         $this->container['wiki_url'] = $wiki_url;
 
@@ -359,7 +378,14 @@ class ModLinks implements ModelInterface, ArrayAccess, JsonSerializable
     public function setIssuesUrl(?string $issues_url): static
     {
         if (is_null($issues_url)) {
-            throw new InvalidArgumentException('non-nullable issues_url cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'issues_url');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('issues_url', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
         $this->container['issues_url'] = $issues_url;
 
@@ -386,7 +412,14 @@ class ModLinks implements ModelInterface, ArrayAccess, JsonSerializable
     public function setSourceUrl(?string $source_url): static
     {
         if (is_null($source_url)) {
-            throw new InvalidArgumentException('non-nullable source_url cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'source_url');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('source_url', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
         $this->container['source_url'] = $source_url;
 

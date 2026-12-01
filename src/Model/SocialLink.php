@@ -258,6 +258,12 @@ class SocialLink implements ModelInterface, ArrayAccess, JsonSerializable
     {
         $invalidProperties = [];
 
+        if ($this->container['type'] === null) {
+            $invalidProperties[] = "'type' can't be null";
+        }
+        if ($this->container['url'] === null) {
+            $invalidProperties[] = "'url' can't be null";
+        }
         return $invalidProperties;
     }
 
@@ -273,9 +279,9 @@ class SocialLink implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets type
      *
-     * @return \Aternos\CurseForgeApi\Model\SocialLinkType|null
+     * @return \Aternos\CurseForgeApi\Model\SocialLinkType
      */
-    public function getType(): ?\Aternos\CurseForgeApi\Model\SocialLinkType
+    public function getType(): \Aternos\CurseForgeApi\Model\SocialLinkType
     {
         return $this->container['type'];
     }
@@ -283,11 +289,11 @@ class SocialLink implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets type
      *
-     * @param \Aternos\CurseForgeApi\Model\SocialLinkType|null $type type
+     * @param \Aternos\CurseForgeApi\Model\SocialLinkType $type type
      *
      * @return $this
      */
-    public function setType(?\Aternos\CurseForgeApi\Model\SocialLinkType $type): static
+    public function setType(\Aternos\CurseForgeApi\Model\SocialLinkType $type): static
     {
         if (is_null($type)) {
             throw new InvalidArgumentException('non-nullable type cannot be null');
@@ -300,9 +306,9 @@ class SocialLink implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets url
      *
-     * @return string|null
+     * @return string
      */
-    public function getUrl(): ?string
+    public function getUrl(): string
     {
         return $this->container['url'];
     }
@@ -310,11 +316,11 @@ class SocialLink implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets url
      *
-     * @param string|null $url url
+     * @param string $url url
      *
      * @return $this
      */
-    public function setUrl(?string $url): static
+    public function setUrl(string $url): static
     {
         if (is_null($url)) {
             throw new InvalidArgumentException('non-nullable url cannot be null');

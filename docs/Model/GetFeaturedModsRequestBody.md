@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**game_id** | **int** |  | [optional]
-**excluded_mod_ids** | **int[]** |  | [optional]
+**game_id** | **int** |  |
+**excluded_mod_ids** | **int[]** |  |
 **game_version_type_id** | **int** |  | [optional]
 **client_compatible** | **bool** |  | [optional]
 

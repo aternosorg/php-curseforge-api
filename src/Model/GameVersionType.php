@@ -286,6 +286,24 @@ class GameVersionType implements ModelInterface, ArrayAccess, JsonSerializable
     {
         $invalidProperties = [];
 
+        if ($this->container['id'] === null) {
+            $invalidProperties[] = "'id' can't be null";
+        }
+        if ($this->container['game_id'] === null) {
+            $invalidProperties[] = "'game_id' can't be null";
+        }
+        if ($this->container['name'] === null) {
+            $invalidProperties[] = "'name' can't be null";
+        }
+        if ($this->container['slug'] === null) {
+            $invalidProperties[] = "'slug' can't be null";
+        }
+        if ($this->container['is_syncable'] === null) {
+            $invalidProperties[] = "'is_syncable' can't be null";
+        }
+        if ($this->container['status'] === null) {
+            $invalidProperties[] = "'status' can't be null";
+        }
         return $invalidProperties;
     }
 
@@ -301,9 +319,9 @@ class GameVersionType implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets id
      *
-     * @return int|null
+     * @return int
      */
-    public function getId(): ?int
+    public function getId(): int
     {
         return $this->container['id'];
     }
@@ -311,11 +329,11 @@ class GameVersionType implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets id
      *
-     * @param int|null $id id
+     * @param int $id id
      *
      * @return $this
      */
-    public function setId(?int $id): static
+    public function setId(int $id): static
     {
         if (is_null($id)) {
             throw new InvalidArgumentException('non-nullable id cannot be null');
@@ -328,9 +346,9 @@ class GameVersionType implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets game_id
      *
-     * @return int|null
+     * @return int
      */
-    public function getGameId(): ?int
+    public function getGameId(): int
     {
         return $this->container['game_id'];
     }
@@ -338,11 +356,11 @@ class GameVersionType implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets game_id
      *
-     * @param int|null $game_id game_id
+     * @param int $game_id game_id
      *
      * @return $this
      */
-    public function setGameId(?int $game_id): static
+    public function setGameId(int $game_id): static
     {
         if (is_null($game_id)) {
             throw new InvalidArgumentException('non-nullable game_id cannot be null');
@@ -355,9 +373,9 @@ class GameVersionType implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets name
      *
-     * @return string|null
+     * @return string
      */
-    public function getName(): ?string
+    public function getName(): string
     {
         return $this->container['name'];
     }
@@ -365,11 +383,11 @@ class GameVersionType implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets name
      *
-     * @param string|null $name name
+     * @param string $name name
      *
      * @return $this
      */
-    public function setName(?string $name): static
+    public function setName(string $name): static
     {
         if (is_null($name)) {
             throw new InvalidArgumentException('non-nullable name cannot be null');
@@ -382,9 +400,9 @@ class GameVersionType implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets slug
      *
-     * @return string|null
+     * @return string
      */
-    public function getSlug(): ?string
+    public function getSlug(): string
     {
         return $this->container['slug'];
     }
@@ -392,11 +410,11 @@ class GameVersionType implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets slug
      *
-     * @param string|null $slug slug
+     * @param string $slug slug
      *
      * @return $this
      */
-    public function setSlug(?string $slug): static
+    public function setSlug(string $slug): static
     {
         if (is_null($slug)) {
             throw new InvalidArgumentException('non-nullable slug cannot be null');
@@ -409,9 +427,9 @@ class GameVersionType implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets is_syncable
      *
-     * @return bool|null
+     * @return bool
      */
-    public function getIsSyncable(): ?bool
+    public function getIsSyncable(): bool
     {
         return $this->container['is_syncable'];
     }
@@ -419,11 +437,11 @@ class GameVersionType implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets is_syncable
      *
-     * @param bool|null $is_syncable is_syncable
+     * @param bool $is_syncable is_syncable
      *
      * @return $this
      */
-    public function setIsSyncable(?bool $is_syncable): static
+    public function setIsSyncable(bool $is_syncable): static
     {
         if (is_null($is_syncable)) {
             throw new InvalidArgumentException('non-nullable is_syncable cannot be null');
@@ -436,9 +454,9 @@ class GameVersionType implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets status
      *
-     * @return \Aternos\CurseForgeApi\Model\GameVersionTypeStatus|null
+     * @return \Aternos\CurseForgeApi\Model\GameVersionTypeStatus
      */
-    public function getStatus(): ?\Aternos\CurseForgeApi\Model\GameVersionTypeStatus
+    public function getStatus(): \Aternos\CurseForgeApi\Model\GameVersionTypeStatus
     {
         return $this->container['status'];
     }
@@ -446,11 +464,11 @@ class GameVersionType implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets status
      *
-     * @param \Aternos\CurseForgeApi\Model\GameVersionTypeStatus|null $status status
+     * @param \Aternos\CurseForgeApi\Model\GameVersionTypeStatus $status status
      *
      * @return $this
      */
-    public function setStatus(?\Aternos\CurseForgeApi\Model\GameVersionTypeStatus $status): static
+    public function setStatus(\Aternos\CurseForgeApi\Model\GameVersionTypeStatus $status): static
     {
         if (is_null($status)) {
             throw new InvalidArgumentException('non-nullable status cannot be null');

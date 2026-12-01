@@ -94,7 +94,7 @@ class FingerprintMatchesResult implements ModelInterface, ArrayAccess, JsonSeria
         'partial_matches' => false,
         'partial_match_fingerprints' => false,
         'installed_fingerprints' => false,
-        'unmatched_fingerprints' => false
+        'unmatched_fingerprints' => true
     ];
 
     /**
@@ -293,6 +293,27 @@ class FingerprintMatchesResult implements ModelInterface, ArrayAccess, JsonSeria
     {
         $invalidProperties = [];
 
+        if ($this->container['is_cache_built'] === null) {
+            $invalidProperties[] = "'is_cache_built' can't be null";
+        }
+        if ($this->container['exact_matches'] === null) {
+            $invalidProperties[] = "'exact_matches' can't be null";
+        }
+        if ($this->container['exact_fingerprints'] === null) {
+            $invalidProperties[] = "'exact_fingerprints' can't be null";
+        }
+        if ($this->container['partial_matches'] === null) {
+            $invalidProperties[] = "'partial_matches' can't be null";
+        }
+        if ($this->container['partial_match_fingerprints'] === null) {
+            $invalidProperties[] = "'partial_match_fingerprints' can't be null";
+        }
+        if ($this->container['installed_fingerprints'] === null) {
+            $invalidProperties[] = "'installed_fingerprints' can't be null";
+        }
+        if ($this->container['unmatched_fingerprints'] === null && !$this->isNullableSetToNull('unmatched_fingerprints')) {
+            $invalidProperties[] = "'unmatched_fingerprints' is required";
+        }
         return $invalidProperties;
     }
 
@@ -308,9 +329,9 @@ class FingerprintMatchesResult implements ModelInterface, ArrayAccess, JsonSeria
     /**
      * Gets is_cache_built
      *
-     * @return bool|null
+     * @return bool
      */
-    public function getIsCacheBuilt(): ?bool
+    public function getIsCacheBuilt(): bool
     {
         return $this->container['is_cache_built'];
     }
@@ -318,11 +339,11 @@ class FingerprintMatchesResult implements ModelInterface, ArrayAccess, JsonSeria
     /**
      * Sets is_cache_built
      *
-     * @param bool|null $is_cache_built is_cache_built
+     * @param bool $is_cache_built is_cache_built
      *
      * @return $this
      */
-    public function setIsCacheBuilt(?bool $is_cache_built): static
+    public function setIsCacheBuilt(bool $is_cache_built): static
     {
         if (is_null($is_cache_built)) {
             throw new InvalidArgumentException('non-nullable is_cache_built cannot be null');
@@ -335,9 +356,9 @@ class FingerprintMatchesResult implements ModelInterface, ArrayAccess, JsonSeria
     /**
      * Gets exact_matches
      *
-     * @return \Aternos\CurseForgeApi\Model\FingerprintMatch[]|null
+     * @return \Aternos\CurseForgeApi\Model\FingerprintMatch[]
      */
-    public function getExactMatches(): ?array
+    public function getExactMatches(): array
     {
         return $this->container['exact_matches'];
     }
@@ -345,11 +366,11 @@ class FingerprintMatchesResult implements ModelInterface, ArrayAccess, JsonSeria
     /**
      * Sets exact_matches
      *
-     * @param \Aternos\CurseForgeApi\Model\FingerprintMatch[]|null $exact_matches exact_matches
+     * @param \Aternos\CurseForgeApi\Model\FingerprintMatch[] $exact_matches exact_matches
      *
      * @return $this
      */
-    public function setExactMatches(?array $exact_matches): static
+    public function setExactMatches(array $exact_matches): static
     {
         if (is_null($exact_matches)) {
             throw new InvalidArgumentException('non-nullable exact_matches cannot be null');
@@ -362,9 +383,9 @@ class FingerprintMatchesResult implements ModelInterface, ArrayAccess, JsonSeria
     /**
      * Gets exact_fingerprints
      *
-     * @return int[]|null
+     * @return int[]
      */
-    public function getExactFingerprints(): ?array
+    public function getExactFingerprints(): array
     {
         return $this->container['exact_fingerprints'];
     }
@@ -372,11 +393,11 @@ class FingerprintMatchesResult implements ModelInterface, ArrayAccess, JsonSeria
     /**
      * Sets exact_fingerprints
      *
-     * @param int[]|null $exact_fingerprints exact_fingerprints
+     * @param int[] $exact_fingerprints exact_fingerprints
      *
      * @return $this
      */
-    public function setExactFingerprints(?array $exact_fingerprints): static
+    public function setExactFingerprints(array $exact_fingerprints): static
     {
         if (is_null($exact_fingerprints)) {
             throw new InvalidArgumentException('non-nullable exact_fingerprints cannot be null');
@@ -389,9 +410,9 @@ class FingerprintMatchesResult implements ModelInterface, ArrayAccess, JsonSeria
     /**
      * Gets partial_matches
      *
-     * @return \Aternos\CurseForgeApi\Model\FingerprintMatch[]|null
+     * @return \Aternos\CurseForgeApi\Model\FingerprintMatch[]
      */
-    public function getPartialMatches(): ?array
+    public function getPartialMatches(): array
     {
         return $this->container['partial_matches'];
     }
@@ -399,11 +420,11 @@ class FingerprintMatchesResult implements ModelInterface, ArrayAccess, JsonSeria
     /**
      * Sets partial_matches
      *
-     * @param \Aternos\CurseForgeApi\Model\FingerprintMatch[]|null $partial_matches partial_matches
+     * @param \Aternos\CurseForgeApi\Model\FingerprintMatch[] $partial_matches partial_matches
      *
      * @return $this
      */
-    public function setPartialMatches(?array $partial_matches): static
+    public function setPartialMatches(array $partial_matches): static
     {
         if (is_null($partial_matches)) {
             throw new InvalidArgumentException('non-nullable partial_matches cannot be null');
@@ -416,9 +437,9 @@ class FingerprintMatchesResult implements ModelInterface, ArrayAccess, JsonSeria
     /**
      * Gets partial_match_fingerprints
      *
-     * @return array<string,int[]>|null
+     * @return array<string,int[]>
      */
-    public function getPartialMatchFingerprints(): ?array
+    public function getPartialMatchFingerprints(): array
     {
         return $this->container['partial_match_fingerprints'];
     }
@@ -426,11 +447,11 @@ class FingerprintMatchesResult implements ModelInterface, ArrayAccess, JsonSeria
     /**
      * Sets partial_match_fingerprints
      *
-     * @param array<string,int[]>|null $partial_match_fingerprints partial_match_fingerprints
+     * @param array<string,int[]> $partial_match_fingerprints partial_match_fingerprints
      *
      * @return $this
      */
-    public function setPartialMatchFingerprints(?array $partial_match_fingerprints): static
+    public function setPartialMatchFingerprints(array $partial_match_fingerprints): static
     {
         if (is_null($partial_match_fingerprints)) {
             throw new InvalidArgumentException('non-nullable partial_match_fingerprints cannot be null');
@@ -443,9 +464,9 @@ class FingerprintMatchesResult implements ModelInterface, ArrayAccess, JsonSeria
     /**
      * Gets installed_fingerprints
      *
-     * @return int[]|null
+     * @return int[]
      */
-    public function getInstalledFingerprints(): ?array
+    public function getInstalledFingerprints(): array
     {
         return $this->container['installed_fingerprints'];
     }
@@ -453,11 +474,11 @@ class FingerprintMatchesResult implements ModelInterface, ArrayAccess, JsonSeria
     /**
      * Sets installed_fingerprints
      *
-     * @param int[]|null $installed_fingerprints installed_fingerprints
+     * @param int[] $installed_fingerprints installed_fingerprints
      *
      * @return $this
      */
-    public function setInstalledFingerprints(?array $installed_fingerprints): static
+    public function setInstalledFingerprints(array $installed_fingerprints): static
     {
         if (is_null($installed_fingerprints)) {
             throw new InvalidArgumentException('non-nullable installed_fingerprints cannot be null');
@@ -487,7 +508,14 @@ class FingerprintMatchesResult implements ModelInterface, ArrayAccess, JsonSeria
     public function setUnmatchedFingerprints(?array $unmatched_fingerprints): static
     {
         if (is_null($unmatched_fingerprints)) {
-            throw new InvalidArgumentException('non-nullable unmatched_fingerprints cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'unmatched_fingerprints');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('unmatched_fingerprints', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
         $this->container['unmatched_fingerprints'] = $unmatched_fingerprints;
 

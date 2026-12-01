@@ -251,6 +251,9 @@ class GetModFileDownloadURLResponse implements ModelInterface, ArrayAccess, Json
     {
         $invalidProperties = [];
 
+        if ($this->container['data'] === null) {
+            $invalidProperties[] = "'data' can't be null";
+        }
         return $invalidProperties;
     }
 
@@ -266,9 +269,9 @@ class GetModFileDownloadURLResponse implements ModelInterface, ArrayAccess, Json
     /**
      * Gets data
      *
-     * @return string|null
+     * @return string
      */
-    public function getData(): ?string
+    public function getData(): string
     {
         return $this->container['data'];
     }
@@ -276,11 +279,11 @@ class GetModFileDownloadURLResponse implements ModelInterface, ArrayAccess, Json
     /**
      * Sets data
      *
-     * @param string|null $data data
+     * @param string $data data
      *
      * @return $this
      */
-    public function setData(?string $data): static
+    public function setData(string $data): static
     {
         if (is_null($data)) {
             throw new InvalidArgumentException('non-nullable data cannot be null');

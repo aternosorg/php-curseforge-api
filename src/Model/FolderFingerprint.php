@@ -258,6 +258,12 @@ class FolderFingerprint implements ModelInterface, ArrayAccess, JsonSerializable
     {
         $invalidProperties = [];
 
+        if ($this->container['foldername'] === null) {
+            $invalidProperties[] = "'foldername' can't be null";
+        }
+        if ($this->container['fingerprints'] === null) {
+            $invalidProperties[] = "'fingerprints' can't be null";
+        }
         return $invalidProperties;
     }
 
@@ -273,9 +279,9 @@ class FolderFingerprint implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets foldername
      *
-     * @return string|null
+     * @return string
      */
-    public function getFoldername(): ?string
+    public function getFoldername(): string
     {
         return $this->container['foldername'];
     }
@@ -283,11 +289,11 @@ class FolderFingerprint implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets foldername
      *
-     * @param string|null $foldername foldername
+     * @param string $foldername foldername
      *
      * @return $this
      */
-    public function setFoldername(?string $foldername): static
+    public function setFoldername(string $foldername): static
     {
         if (is_null($foldername)) {
             throw new InvalidArgumentException('non-nullable foldername cannot be null');
@@ -300,9 +306,9 @@ class FolderFingerprint implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets fingerprints
      *
-     * @return int[]|null
+     * @return int[]
      */
-    public function getFingerprints(): ?array
+    public function getFingerprints(): array
     {
         return $this->container['fingerprints'];
     }
@@ -310,11 +316,11 @@ class FolderFingerprint implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets fingerprints
      *
-     * @param int[]|null $fingerprints fingerprints
+     * @param int[] $fingerprints fingerprints
      *
      * @return $this
      */
-    public function setFingerprints(?array $fingerprints): static
+    public function setFingerprints(array $fingerprints): static
     {
         if (is_null($fingerprints)) {
             throw new InvalidArgumentException('non-nullable fingerprints cannot be null');

@@ -80,9 +80,9 @@ class GameAssets implements ModelInterface, ArrayAccess, JsonSerializable
      * @var array<string, bool>
      */
     protected static array $openAPINullables = [
-        'icon_url' => false,
+        'icon_url' => true,
         'tile_url' => false,
-        'cover_url' => false
+        'cover_url' => true
     ];
 
     /**
@@ -265,6 +265,15 @@ class GameAssets implements ModelInterface, ArrayAccess, JsonSerializable
     {
         $invalidProperties = [];
 
+        if ($this->container['icon_url'] === null && !$this->isNullableSetToNull('icon_url')) {
+            $invalidProperties[] = "'icon_url' is required";
+        }
+        if ($this->container['tile_url'] === null) {
+            $invalidProperties[] = "'tile_url' can't be null";
+        }
+        if ($this->container['cover_url'] === null && !$this->isNullableSetToNull('cover_url')) {
+            $invalidProperties[] = "'cover_url' is required";
+        }
         return $invalidProperties;
     }
 
@@ -297,7 +306,14 @@ class GameAssets implements ModelInterface, ArrayAccess, JsonSerializable
     public function setIconUrl(?string $icon_url): static
     {
         if (is_null($icon_url)) {
-            throw new InvalidArgumentException('non-nullable icon_url cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'icon_url');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('icon_url', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
         $this->container['icon_url'] = $icon_url;
 
@@ -307,9 +323,9 @@ class GameAssets implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets tile_url
      *
-     * @return string|null
+     * @return string
      */
-    public function getTileUrl(): ?string
+    public function getTileUrl(): string
     {
         return $this->container['tile_url'];
     }
@@ -317,11 +333,11 @@ class GameAssets implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets tile_url
      *
-     * @param string|null $tile_url tile_url
+     * @param string $tile_url tile_url
      *
      * @return $this
      */
-    public function setTileUrl(?string $tile_url): static
+    public function setTileUrl(string $tile_url): static
     {
         if (is_null($tile_url)) {
             throw new InvalidArgumentException('non-nullable tile_url cannot be null');
@@ -351,7 +367,14 @@ class GameAssets implements ModelInterface, ArrayAccess, JsonSerializable
     public function setCoverUrl(?string $cover_url): static
     {
         if (is_null($cover_url)) {
-            throw new InvalidArgumentException('non-nullable cover_url cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'cover_url');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('cover_url', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
         $this->container['cover_url'] = $cover_url;
 

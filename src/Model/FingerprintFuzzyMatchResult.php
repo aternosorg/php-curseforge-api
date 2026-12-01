@@ -251,6 +251,9 @@ class FingerprintFuzzyMatchResult implements ModelInterface, ArrayAccess, JsonSe
     {
         $invalidProperties = [];
 
+        if ($this->container['fuzzy_matches'] === null) {
+            $invalidProperties[] = "'fuzzy_matches' can't be null";
+        }
         return $invalidProperties;
     }
 
@@ -266,9 +269,9 @@ class FingerprintFuzzyMatchResult implements ModelInterface, ArrayAccess, JsonSe
     /**
      * Gets fuzzy_matches
      *
-     * @return \Aternos\CurseForgeApi\Model\FingerprintFuzzyMatch[]|null
+     * @return \Aternos\CurseForgeApi\Model\FingerprintFuzzyMatch[]
      */
-    public function getFuzzyMatches(): ?array
+    public function getFuzzyMatches(): array
     {
         return $this->container['fuzzy_matches'];
     }
@@ -276,11 +279,11 @@ class FingerprintFuzzyMatchResult implements ModelInterface, ArrayAccess, JsonSe
     /**
      * Sets fuzzy_matches
      *
-     * @param \Aternos\CurseForgeApi\Model\FingerprintFuzzyMatch[]|null $fuzzy_matches fuzzy_matches
+     * @param \Aternos\CurseForgeApi\Model\FingerprintFuzzyMatch[] $fuzzy_matches fuzzy_matches
      *
      * @return $this
      */
-    public function setFuzzyMatches(?array $fuzzy_matches): static
+    public function setFuzzyMatches(array $fuzzy_matches): static
     {
         if (is_null($fuzzy_matches)) {
             throw new InvalidArgumentException('non-nullable fuzzy_matches cannot be null');

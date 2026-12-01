@@ -251,6 +251,9 @@ class GetFingerprintMatchesRequestBody implements ModelInterface, ArrayAccess, J
     {
         $invalidProperties = [];
 
+        if ($this->container['fingerprints'] === null) {
+            $invalidProperties[] = "'fingerprints' can't be null";
+        }
         return $invalidProperties;
     }
 
@@ -266,9 +269,9 @@ class GetFingerprintMatchesRequestBody implements ModelInterface, ArrayAccess, J
     /**
      * Gets fingerprints
      *
-     * @return int[]|null
+     * @return int[]
      */
-    public function getFingerprints(): ?array
+    public function getFingerprints(): array
     {
         return $this->container['fingerprints'];
     }
@@ -276,11 +279,11 @@ class GetFingerprintMatchesRequestBody implements ModelInterface, ArrayAccess, J
     /**
      * Sets fingerprints
      *
-     * @param int[]|null $fingerprints list of murmur2 hashes with seed 1
+     * @param int[] $fingerprints list of murmur2 hashes with seed 1
      *
      * @return $this
      */
-    public function setFingerprints(?array $fingerprints): static
+    public function setFingerprints(array $fingerprints): static
     {
         if (is_null($fingerprints)) {
             throw new InvalidArgumentException('non-nullable fingerprints cannot be null');

@@ -258,6 +258,12 @@ class GetFuzzyMatchesRequestBody implements ModelInterface, ArrayAccess, JsonSer
     {
         $invalidProperties = [];
 
+        if ($this->container['game_id'] === null) {
+            $invalidProperties[] = "'game_id' can't be null";
+        }
+        if ($this->container['fingerprints'] === null) {
+            $invalidProperties[] = "'fingerprints' can't be null";
+        }
         return $invalidProperties;
     }
 
@@ -273,9 +279,9 @@ class GetFuzzyMatchesRequestBody implements ModelInterface, ArrayAccess, JsonSer
     /**
      * Gets game_id
      *
-     * @return int|null
+     * @return int
      */
-    public function getGameId(): ?int
+    public function getGameId(): int
     {
         return $this->container['game_id'];
     }
@@ -283,11 +289,11 @@ class GetFuzzyMatchesRequestBody implements ModelInterface, ArrayAccess, JsonSer
     /**
      * Sets game_id
      *
-     * @param int|null $game_id game_id
+     * @param int $game_id game_id
      *
      * @return $this
      */
-    public function setGameId(?int $game_id): static
+    public function setGameId(int $game_id): static
     {
         if (is_null($game_id)) {
             throw new InvalidArgumentException('non-nullable game_id cannot be null');
@@ -300,9 +306,9 @@ class GetFuzzyMatchesRequestBody implements ModelInterface, ArrayAccess, JsonSer
     /**
      * Gets fingerprints
      *
-     * @return \Aternos\CurseForgeApi\Model\FolderFingerprint[]|null
+     * @return \Aternos\CurseForgeApi\Model\FolderFingerprint[]
      */
-    public function getFingerprints(): ?array
+    public function getFingerprints(): array
     {
         return $this->container['fingerprints'];
     }
@@ -310,11 +316,11 @@ class GetFuzzyMatchesRequestBody implements ModelInterface, ArrayAccess, JsonSer
     /**
      * Sets fingerprints
      *
-     * @param \Aternos\CurseForgeApi\Model\FolderFingerprint[]|null $fingerprints fingerprints
+     * @param \Aternos\CurseForgeApi\Model\FolderFingerprint[] $fingerprints fingerprints
      *
      * @return $this
      */
-    public function setFingerprints(?array $fingerprints): static
+    public function setFingerprints(array $fingerprints): static
     {
         if (is_null($fingerprints)) {
             throw new InvalidArgumentException('non-nullable fingerprints cannot be null');

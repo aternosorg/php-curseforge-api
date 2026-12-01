@@ -286,6 +286,24 @@ class ModAsset implements ModelInterface, ArrayAccess, JsonSerializable
     {
         $invalidProperties = [];
 
+        if ($this->container['id'] === null) {
+            $invalidProperties[] = "'id' can't be null";
+        }
+        if ($this->container['mod_id'] === null) {
+            $invalidProperties[] = "'mod_id' can't be null";
+        }
+        if ($this->container['title'] === null) {
+            $invalidProperties[] = "'title' can't be null";
+        }
+        if ($this->container['description'] === null) {
+            $invalidProperties[] = "'description' can't be null";
+        }
+        if ($this->container['thumbnail_url'] === null) {
+            $invalidProperties[] = "'thumbnail_url' can't be null";
+        }
+        if ($this->container['url'] === null) {
+            $invalidProperties[] = "'url' can't be null";
+        }
         return $invalidProperties;
     }
 
@@ -301,9 +319,9 @@ class ModAsset implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets id
      *
-     * @return int|null
+     * @return int
      */
-    public function getId(): ?int
+    public function getId(): int
     {
         return $this->container['id'];
     }
@@ -311,11 +329,11 @@ class ModAsset implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets id
      *
-     * @param int|null $id id
+     * @param int $id id
      *
      * @return $this
      */
-    public function setId(?int $id): static
+    public function setId(int $id): static
     {
         if (is_null($id)) {
             throw new InvalidArgumentException('non-nullable id cannot be null');
@@ -328,9 +346,9 @@ class ModAsset implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets mod_id
      *
-     * @return int|null
+     * @return int
      */
-    public function getModId(): ?int
+    public function getModId(): int
     {
         return $this->container['mod_id'];
     }
@@ -338,11 +356,11 @@ class ModAsset implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets mod_id
      *
-     * @param int|null $mod_id mod_id
+     * @param int $mod_id mod_id
      *
      * @return $this
      */
-    public function setModId(?int $mod_id): static
+    public function setModId(int $mod_id): static
     {
         if (is_null($mod_id)) {
             throw new InvalidArgumentException('non-nullable mod_id cannot be null');
@@ -355,9 +373,9 @@ class ModAsset implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets title
      *
-     * @return string|null
+     * @return string
      */
-    public function getTitle(): ?string
+    public function getTitle(): string
     {
         return $this->container['title'];
     }
@@ -365,11 +383,11 @@ class ModAsset implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets title
      *
-     * @param string|null $title title
+     * @param string $title title
      *
      * @return $this
      */
-    public function setTitle(?string $title): static
+    public function setTitle(string $title): static
     {
         if (is_null($title)) {
             throw new InvalidArgumentException('non-nullable title cannot be null');
@@ -382,9 +400,9 @@ class ModAsset implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets description
      *
-     * @return string|null
+     * @return string
      */
-    public function getDescription(): ?string
+    public function getDescription(): string
     {
         return $this->container['description'];
     }
@@ -392,11 +410,11 @@ class ModAsset implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets description
      *
-     * @param string|null $description description
+     * @param string $description description
      *
      * @return $this
      */
-    public function setDescription(?string $description): static
+    public function setDescription(string $description): static
     {
         if (is_null($description)) {
             throw new InvalidArgumentException('non-nullable description cannot be null');
@@ -409,9 +427,9 @@ class ModAsset implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets thumbnail_url
      *
-     * @return string|null
+     * @return string
      */
-    public function getThumbnailUrl(): ?string
+    public function getThumbnailUrl(): string
     {
         return $this->container['thumbnail_url'];
     }
@@ -419,11 +437,11 @@ class ModAsset implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets thumbnail_url
      *
-     * @param string|null $thumbnail_url thumbnail_url
+     * @param string $thumbnail_url thumbnail_url
      *
      * @return $this
      */
-    public function setThumbnailUrl(?string $thumbnail_url): static
+    public function setThumbnailUrl(string $thumbnail_url): static
     {
         if (is_null($thumbnail_url)) {
             throw new InvalidArgumentException('non-nullable thumbnail_url cannot be null');
@@ -436,9 +454,9 @@ class ModAsset implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets url
      *
-     * @return string|null
+     * @return string
      */
-    public function getUrl(): ?string
+    public function getUrl(): string
     {
         return $this->container['url'];
     }
@@ -446,11 +464,11 @@ class ModAsset implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets url
      *
-     * @param string|null $url url
+     * @param string $url url
      *
      * @return $this
      */
-    public function setUrl(?string $url): static
+    public function setUrl(string $url): static
     {
         if (is_null($url)) {
             throw new InvalidArgumentException('non-nullable url cannot be null');

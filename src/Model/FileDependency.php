@@ -258,6 +258,12 @@ class FileDependency implements ModelInterface, ArrayAccess, JsonSerializable
     {
         $invalidProperties = [];
 
+        if ($this->container['mod_id'] === null) {
+            $invalidProperties[] = "'mod_id' can't be null";
+        }
+        if ($this->container['relation_type'] === null) {
+            $invalidProperties[] = "'relation_type' can't be null";
+        }
         return $invalidProperties;
     }
 
@@ -273,9 +279,9 @@ class FileDependency implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets mod_id
      *
-     * @return int|null
+     * @return int
      */
-    public function getModId(): ?int
+    public function getModId(): int
     {
         return $this->container['mod_id'];
     }
@@ -283,11 +289,11 @@ class FileDependency implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets mod_id
      *
-     * @param int|null $mod_id mod_id
+     * @param int $mod_id mod_id
      *
      * @return $this
      */
-    public function setModId(?int $mod_id): static
+    public function setModId(int $mod_id): static
     {
         if (is_null($mod_id)) {
             throw new InvalidArgumentException('non-nullable mod_id cannot be null');
@@ -300,9 +306,9 @@ class FileDependency implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets relation_type
      *
-     * @return \Aternos\CurseForgeApi\Model\FileRelationType|null
+     * @return \Aternos\CurseForgeApi\Model\FileRelationType
      */
-    public function getRelationType(): ?\Aternos\CurseForgeApi\Model\FileRelationType
+    public function getRelationType(): \Aternos\CurseForgeApi\Model\FileRelationType
     {
         return $this->container['relation_type'];
     }
@@ -310,11 +316,11 @@ class FileDependency implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets relation_type
      *
-     * @param \Aternos\CurseForgeApi\Model\FileRelationType|null $relation_type relation_type
+     * @param \Aternos\CurseForgeApi\Model\FileRelationType $relation_type relation_type
      *
      * @return $this
      */
-    public function setRelationType(?\Aternos\CurseForgeApi\Model\FileRelationType $relation_type): static
+    public function setRelationType(\Aternos\CurseForgeApi\Model\FileRelationType $relation_type): static
     {
         if (is_null($relation_type)) {
             throw new InvalidArgumentException('non-nullable relation_type cannot be null');

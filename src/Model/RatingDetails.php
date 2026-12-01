@@ -272,6 +272,18 @@ class RatingDetails implements ModelInterface, ArrayAccess, JsonSerializable
     {
         $invalidProperties = [];
 
+        if ($this->container['rating'] === null && !$this->isNullableSetToNull('rating')) {
+            $invalidProperties[] = "'rating' is required";
+        }
+        if ($this->container['total_ratings'] === null && !$this->isNullableSetToNull('total_ratings')) {
+            $invalidProperties[] = "'total_ratings' is required";
+        }
+        if ($this->container['positive_ratings'] === null && !$this->isNullableSetToNull('positive_ratings')) {
+            $invalidProperties[] = "'positive_ratings' is required";
+        }
+        if ($this->container['score'] === null) {
+            $invalidProperties[] = "'score' can't be null";
+        }
         return $invalidProperties;
     }
 
@@ -389,9 +401,9 @@ class RatingDetails implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets score
      *
-     * @return \Aternos\CurseForgeApi\Model\RatingScore|null
+     * @return \Aternos\CurseForgeApi\Model\RatingScore
      */
-    public function getScore(): ?\Aternos\CurseForgeApi\Model\RatingScore
+    public function getScore(): \Aternos\CurseForgeApi\Model\RatingScore
     {
         return $this->container['score'];
     }
@@ -399,11 +411,11 @@ class RatingDetails implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets score
      *
-     * @param \Aternos\CurseForgeApi\Model\RatingScore|null $score score
+     * @param \Aternos\CurseForgeApi\Model\RatingScore $score score
      *
      * @return $this
      */
-    public function setScore(?\Aternos\CurseForgeApi\Model\RatingScore $score): static
+    public function setScore(\Aternos\CurseForgeApi\Model\RatingScore $score): static
     {
         if (is_null($score)) {
             throw new InvalidArgumentException('non-nullable score cannot be null');

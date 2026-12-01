@@ -279,6 +279,21 @@ class SortableGameVersion implements ModelInterface, ArrayAccess, JsonSerializab
     {
         $invalidProperties = [];
 
+        if ($this->container['game_version_name'] === null) {
+            $invalidProperties[] = "'game_version_name' can't be null";
+        }
+        if ($this->container['game_version_padded'] === null) {
+            $invalidProperties[] = "'game_version_padded' can't be null";
+        }
+        if ($this->container['game_version'] === null) {
+            $invalidProperties[] = "'game_version' can't be null";
+        }
+        if ($this->container['game_version_release_date'] === null) {
+            $invalidProperties[] = "'game_version_release_date' can't be null";
+        }
+        if ($this->container['game_version_type_id'] === null && !$this->isNullableSetToNull('game_version_type_id')) {
+            $invalidProperties[] = "'game_version_type_id' is required";
+        }
         return $invalidProperties;
     }
 
@@ -294,9 +309,9 @@ class SortableGameVersion implements ModelInterface, ArrayAccess, JsonSerializab
     /**
      * Gets game_version_name
      *
-     * @return string|null
+     * @return string
      */
-    public function getGameVersionName(): ?string
+    public function getGameVersionName(): string
     {
         return $this->container['game_version_name'];
     }
@@ -304,11 +319,11 @@ class SortableGameVersion implements ModelInterface, ArrayAccess, JsonSerializab
     /**
      * Sets game_version_name
      *
-     * @param string|null $game_version_name Original version name (e.g. 1.5b)
+     * @param string $game_version_name Original version name (e.g. 1.5b)
      *
      * @return $this
      */
-    public function setGameVersionName(?string $game_version_name): static
+    public function setGameVersionName(string $game_version_name): static
     {
         if (is_null($game_version_name)) {
             throw new InvalidArgumentException('non-nullable game_version_name cannot be null');
@@ -321,9 +336,9 @@ class SortableGameVersion implements ModelInterface, ArrayAccess, JsonSerializab
     /**
      * Gets game_version_padded
      *
-     * @return string|null
+     * @return string
      */
-    public function getGameVersionPadded(): ?string
+    public function getGameVersionPadded(): string
     {
         return $this->container['game_version_padded'];
     }
@@ -331,11 +346,11 @@ class SortableGameVersion implements ModelInterface, ArrayAccess, JsonSerializab
     /**
      * Sets game_version_padded
      *
-     * @param string|null $game_version_padded Used for sorting (e.g. 0000000001.0000000005)
+     * @param string $game_version_padded Used for sorting (e.g. 0000000001.0000000005)
      *
      * @return $this
      */
-    public function setGameVersionPadded(?string $game_version_padded): static
+    public function setGameVersionPadded(string $game_version_padded): static
     {
         if (is_null($game_version_padded)) {
             throw new InvalidArgumentException('non-nullable game_version_padded cannot be null');
@@ -348,9 +363,9 @@ class SortableGameVersion implements ModelInterface, ArrayAccess, JsonSerializab
     /**
      * Gets game_version
      *
-     * @return string|null
+     * @return string
      */
-    public function getGameVersion(): ?string
+    public function getGameVersion(): string
     {
         return $this->container['game_version'];
     }
@@ -358,11 +373,11 @@ class SortableGameVersion implements ModelInterface, ArrayAccess, JsonSerializab
     /**
      * Sets game_version
      *
-     * @param string|null $game_version game version clean name (e.g. 1.5)
+     * @param string $game_version game version clean name (e.g. 1.5)
      *
      * @return $this
      */
-    public function setGameVersion(?string $game_version): static
+    public function setGameVersion(string $game_version): static
     {
         if (is_null($game_version)) {
             throw new InvalidArgumentException('non-nullable game_version cannot be null');
@@ -375,9 +390,9 @@ class SortableGameVersion implements ModelInterface, ArrayAccess, JsonSerializab
     /**
      * Gets game_version_release_date
      *
-     * @return \DateTime|null
+     * @return \DateTime
      */
-    public function getGameVersionReleaseDate(): ?\DateTime
+    public function getGameVersionReleaseDate(): \DateTime
     {
         return $this->container['game_version_release_date'];
     }
@@ -385,11 +400,11 @@ class SortableGameVersion implements ModelInterface, ArrayAccess, JsonSerializab
     /**
      * Sets game_version_release_date
      *
-     * @param \DateTime|null $game_version_release_date Game version release date
+     * @param \DateTime $game_version_release_date Game version release date
      *
      * @return $this
      */
-    public function setGameVersionReleaseDate(?\DateTime $game_version_release_date): static
+    public function setGameVersionReleaseDate(\DateTime $game_version_release_date): static
     {
         if (is_null($game_version_release_date)) {
             throw new InvalidArgumentException('non-nullable game_version_release_date cannot be null');

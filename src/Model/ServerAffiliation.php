@@ -293,6 +293,18 @@ class ServerAffiliation implements ModelInterface, ArrayAccess, JsonSerializable
     {
         $invalidProperties = [];
 
+        if ($this->container['is_enabled'] === null) {
+            $invalidProperties[] = "'is_enabled' can't be null";
+        }
+        if ($this->container['is_default_banner'] === null) {
+            $invalidProperties[] = "'is_default_banner' can't be null";
+        }
+        if ($this->container['has_discount'] === null) {
+            $invalidProperties[] = "'has_discount' can't be null";
+        }
+        if ($this->container['affiliation_service'] === null) {
+            $invalidProperties[] = "'affiliation_service' can't be null";
+        }
         return $invalidProperties;
     }
 
@@ -308,9 +320,9 @@ class ServerAffiliation implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets is_enabled
      *
-     * @return bool|null
+     * @return bool
      */
-    public function getIsEnabled(): ?bool
+    public function getIsEnabled(): bool
     {
         return $this->container['is_enabled'];
     }
@@ -318,11 +330,11 @@ class ServerAffiliation implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets is_enabled
      *
-     * @param bool|null $is_enabled Whether the server affiliate program is enabled for this mod
+     * @param bool $is_enabled Whether the server affiliate program is enabled for this mod
      *
      * @return $this
      */
-    public function setIsEnabled(?bool $is_enabled): static
+    public function setIsEnabled(bool $is_enabled): static
     {
         if (is_null($is_enabled)) {
             throw new InvalidArgumentException('non-nullable is_enabled cannot be null');
@@ -335,9 +347,9 @@ class ServerAffiliation implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets is_default_banner
      *
-     * @return bool|null
+     * @return bool
      */
-    public function getIsDefaultBanner(): ?bool
+    public function getIsDefaultBanner(): bool
     {
         return $this->container['is_default_banner'];
     }
@@ -345,11 +357,11 @@ class ServerAffiliation implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets is_default_banner
      *
-     * @param bool|null $is_default_banner is_default_banner
+     * @param bool $is_default_banner is_default_banner
      *
      * @return $this
      */
-    public function setIsDefaultBanner(?bool $is_default_banner): static
+    public function setIsDefaultBanner(bool $is_default_banner): static
     {
         if (is_null($is_default_banner)) {
             throw new InvalidArgumentException('non-nullable is_default_banner cannot be null');
@@ -362,9 +374,9 @@ class ServerAffiliation implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets has_discount
      *
-     * @return bool|null
+     * @return bool
      */
-    public function getHasDiscount(): ?bool
+    public function getHasDiscount(): bool
     {
         return $this->container['has_discount'];
     }
@@ -372,11 +384,11 @@ class ServerAffiliation implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets has_discount
      *
-     * @param bool|null $has_discount has_discount
+     * @param bool $has_discount has_discount
      *
      * @return $this
      */
-    public function setHasDiscount(?bool $has_discount): static
+    public function setHasDiscount(bool $has_discount): static
     {
         if (is_null($has_discount)) {
             throw new InvalidArgumentException('non-nullable has_discount cannot be null');
@@ -389,9 +401,9 @@ class ServerAffiliation implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets affiliation_service
      *
-     * @return \Aternos\CurseForgeApi\Model\AffiliationServiceType|null
+     * @return \Aternos\CurseForgeApi\Model\AffiliationServiceType
      */
-    public function getAffiliationService(): ?\Aternos\CurseForgeApi\Model\AffiliationServiceType
+    public function getAffiliationService(): \Aternos\CurseForgeApi\Model\AffiliationServiceType
     {
         return $this->container['affiliation_service'];
     }
@@ -399,11 +411,11 @@ class ServerAffiliation implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets affiliation_service
      *
-     * @param \Aternos\CurseForgeApi\Model\AffiliationServiceType|null $affiliation_service affiliation_service
+     * @param \Aternos\CurseForgeApi\Model\AffiliationServiceType $affiliation_service affiliation_service
      *
      * @return $this
      */
-    public function setAffiliationService(?\Aternos\CurseForgeApi\Model\AffiliationServiceType $affiliation_service): static
+    public function setAffiliationService(\Aternos\CurseForgeApi\Model\AffiliationServiceType $affiliation_service): static
     {
         if (is_null($affiliation_service)) {
             throw new InvalidArgumentException('non-nullable affiliation_service cannot be null');

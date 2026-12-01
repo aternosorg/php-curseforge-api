@@ -272,6 +272,12 @@ class GetFeaturedModsRequestBody implements ModelInterface, ArrayAccess, JsonSer
     {
         $invalidProperties = [];
 
+        if ($this->container['game_id'] === null) {
+            $invalidProperties[] = "'game_id' can't be null";
+        }
+        if ($this->container['excluded_mod_ids'] === null) {
+            $invalidProperties[] = "'excluded_mod_ids' can't be null";
+        }
         return $invalidProperties;
     }
 
@@ -287,9 +293,9 @@ class GetFeaturedModsRequestBody implements ModelInterface, ArrayAccess, JsonSer
     /**
      * Gets game_id
      *
-     * @return int|null
+     * @return int
      */
-    public function getGameId(): ?int
+    public function getGameId(): int
     {
         return $this->container['game_id'];
     }
@@ -297,11 +303,11 @@ class GetFeaturedModsRequestBody implements ModelInterface, ArrayAccess, JsonSer
     /**
      * Sets game_id
      *
-     * @param int|null $game_id game_id
+     * @param int $game_id game_id
      *
      * @return $this
      */
-    public function setGameId(?int $game_id): static
+    public function setGameId(int $game_id): static
     {
         if (is_null($game_id)) {
             throw new InvalidArgumentException('non-nullable game_id cannot be null');
@@ -314,9 +320,9 @@ class GetFeaturedModsRequestBody implements ModelInterface, ArrayAccess, JsonSer
     /**
      * Gets excluded_mod_ids
      *
-     * @return int[]|null
+     * @return int[]
      */
-    public function getExcludedModIds(): ?array
+    public function getExcludedModIds(): array
     {
         return $this->container['excluded_mod_ids'];
     }
@@ -324,11 +330,11 @@ class GetFeaturedModsRequestBody implements ModelInterface, ArrayAccess, JsonSer
     /**
      * Sets excluded_mod_ids
      *
-     * @param int[]|null $excluded_mod_ids excluded_mod_ids
+     * @param int[] $excluded_mod_ids excluded_mod_ids
      *
      * @return $this
      */
-    public function setExcludedModIds(?array $excluded_mod_ids): static
+    public function setExcludedModIds(array $excluded_mod_ids): static
     {
         if (is_null($excluded_mod_ids)) {
             throw new InvalidArgumentException('non-nullable excluded_mod_ids cannot be null');

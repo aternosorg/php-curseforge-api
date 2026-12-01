@@ -265,6 +265,9 @@ class GetModsByIdsListRequestBody implements ModelInterface, ArrayAccess, JsonSe
     {
         $invalidProperties = [];
 
+        if ($this->container['mod_ids'] === null) {
+            $invalidProperties[] = "'mod_ids' can't be null";
+        }
         return $invalidProperties;
     }
 
@@ -280,9 +283,9 @@ class GetModsByIdsListRequestBody implements ModelInterface, ArrayAccess, JsonSe
     /**
      * Gets mod_ids
      *
-     * @return int[]|null
+     * @return int[]
      */
-    public function getModIds(): ?array
+    public function getModIds(): array
     {
         return $this->container['mod_ids'];
     }
@@ -290,11 +293,11 @@ class GetModsByIdsListRequestBody implements ModelInterface, ArrayAccess, JsonSe
     /**
      * Sets mod_ids
      *
-     * @param int[]|null $mod_ids mod_ids
+     * @param int[] $mod_ids mod_ids
      *
      * @return $this
      */
-    public function setModIds(?array $mod_ids): static
+    public function setModIds(array $mod_ids): static
     {
         if (is_null($mod_ids)) {
             throw new InvalidArgumentException('non-nullable mod_ids cannot be null');

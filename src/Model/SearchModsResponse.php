@@ -258,6 +258,12 @@ class SearchModsResponse implements ModelInterface, ArrayAccess, JsonSerializabl
     {
         $invalidProperties = [];
 
+        if ($this->container['data'] === null) {
+            $invalidProperties[] = "'data' can't be null";
+        }
+        if ($this->container['pagination'] === null) {
+            $invalidProperties[] = "'pagination' can't be null";
+        }
         return $invalidProperties;
     }
 
@@ -273,9 +279,9 @@ class SearchModsResponse implements ModelInterface, ArrayAccess, JsonSerializabl
     /**
      * Gets data
      *
-     * @return \Aternos\CurseForgeApi\Model\Mod[]|null
+     * @return \Aternos\CurseForgeApi\Model\Mod[]
      */
-    public function getData(): ?array
+    public function getData(): array
     {
         return $this->container['data'];
     }
@@ -283,11 +289,11 @@ class SearchModsResponse implements ModelInterface, ArrayAccess, JsonSerializabl
     /**
      * Sets data
      *
-     * @param \Aternos\CurseForgeApi\Model\Mod[]|null $data The response data
+     * @param \Aternos\CurseForgeApi\Model\Mod[] $data The response data
      *
      * @return $this
      */
-    public function setData(?array $data): static
+    public function setData(array $data): static
     {
         if (is_null($data)) {
             throw new InvalidArgumentException('non-nullable data cannot be null');
@@ -300,9 +306,9 @@ class SearchModsResponse implements ModelInterface, ArrayAccess, JsonSerializabl
     /**
      * Gets pagination
      *
-     * @return \Aternos\CurseForgeApi\Model\Pagination|null
+     * @return \Aternos\CurseForgeApi\Model\Pagination
      */
-    public function getPagination(): ?\Aternos\CurseForgeApi\Model\Pagination
+    public function getPagination(): \Aternos\CurseForgeApi\Model\Pagination
     {
         return $this->container['pagination'];
     }
@@ -310,11 +316,11 @@ class SearchModsResponse implements ModelInterface, ArrayAccess, JsonSerializabl
     /**
      * Sets pagination
      *
-     * @param \Aternos\CurseForgeApi\Model\Pagination|null $pagination pagination
+     * @param \Aternos\CurseForgeApi\Model\Pagination $pagination pagination
      *
      * @return $this
      */
-    public function setPagination(?\Aternos\CurseForgeApi\Model\Pagination $pagination): static
+    public function setPagination(\Aternos\CurseForgeApi\Model\Pagination $pagination): static
     {
         if (is_null($pagination)) {
             throw new InvalidArgumentException('non-nullable pagination cannot be null');

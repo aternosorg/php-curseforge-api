@@ -265,6 +265,15 @@ class FeaturedModsResponse implements ModelInterface, ArrayAccess, JsonSerializa
     {
         $invalidProperties = [];
 
+        if ($this->container['featured'] === null) {
+            $invalidProperties[] = "'featured' can't be null";
+        }
+        if ($this->container['popular'] === null) {
+            $invalidProperties[] = "'popular' can't be null";
+        }
+        if ($this->container['recently_updated'] === null) {
+            $invalidProperties[] = "'recently_updated' can't be null";
+        }
         return $invalidProperties;
     }
 
@@ -280,9 +289,9 @@ class FeaturedModsResponse implements ModelInterface, ArrayAccess, JsonSerializa
     /**
      * Gets featured
      *
-     * @return \Aternos\CurseForgeApi\Model\Mod[]|null
+     * @return \Aternos\CurseForgeApi\Model\Mod[]
      */
-    public function getFeatured(): ?array
+    public function getFeatured(): array
     {
         return $this->container['featured'];
     }
@@ -290,11 +299,11 @@ class FeaturedModsResponse implements ModelInterface, ArrayAccess, JsonSerializa
     /**
      * Sets featured
      *
-     * @param \Aternos\CurseForgeApi\Model\Mod[]|null $featured featured
+     * @param \Aternos\CurseForgeApi\Model\Mod[] $featured featured
      *
      * @return $this
      */
-    public function setFeatured(?array $featured): static
+    public function setFeatured(array $featured): static
     {
         if (is_null($featured)) {
             throw new InvalidArgumentException('non-nullable featured cannot be null');
@@ -307,9 +316,9 @@ class FeaturedModsResponse implements ModelInterface, ArrayAccess, JsonSerializa
     /**
      * Gets popular
      *
-     * @return \Aternos\CurseForgeApi\Model\Mod[]|null
+     * @return \Aternos\CurseForgeApi\Model\Mod[]
      */
-    public function getPopular(): ?array
+    public function getPopular(): array
     {
         return $this->container['popular'];
     }
@@ -317,11 +326,11 @@ class FeaturedModsResponse implements ModelInterface, ArrayAccess, JsonSerializa
     /**
      * Sets popular
      *
-     * @param \Aternos\CurseForgeApi\Model\Mod[]|null $popular popular
+     * @param \Aternos\CurseForgeApi\Model\Mod[] $popular popular
      *
      * @return $this
      */
-    public function setPopular(?array $popular): static
+    public function setPopular(array $popular): static
     {
         if (is_null($popular)) {
             throw new InvalidArgumentException('non-nullable popular cannot be null');
@@ -334,9 +343,9 @@ class FeaturedModsResponse implements ModelInterface, ArrayAccess, JsonSerializa
     /**
      * Gets recently_updated
      *
-     * @return \Aternos\CurseForgeApi\Model\Mod[]|null
+     * @return \Aternos\CurseForgeApi\Model\Mod[]
      */
-    public function getRecentlyUpdated(): ?array
+    public function getRecentlyUpdated(): array
     {
         return $this->container['recently_updated'];
     }
@@ -344,11 +353,11 @@ class FeaturedModsResponse implements ModelInterface, ArrayAccess, JsonSerializa
     /**
      * Sets recently_updated
      *
-     * @param \Aternos\CurseForgeApi\Model\Mod[]|null $recently_updated recently_updated
+     * @param \Aternos\CurseForgeApi\Model\Mod[] $recently_updated recently_updated
      *
      * @return $this
      */
-    public function setRecentlyUpdated(?array $recently_updated): static
+    public function setRecentlyUpdated(array $recently_updated): static
     {
         if (is_null($recently_updated)) {
             throw new InvalidArgumentException('non-nullable recently_updated cannot be null');

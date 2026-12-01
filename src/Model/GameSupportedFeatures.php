@@ -251,6 +251,9 @@ class GameSupportedFeatures implements ModelInterface, ArrayAccess, JsonSerializ
     {
         $invalidProperties = [];
 
+        if ($this->container['support_mod_subscriptions'] === null) {
+            $invalidProperties[] = "'support_mod_subscriptions' can't be null";
+        }
         return $invalidProperties;
     }
 
@@ -266,9 +269,9 @@ class GameSupportedFeatures implements ModelInterface, ArrayAccess, JsonSerializ
     /**
      * Gets support_mod_subscriptions
      *
-     * @return bool|null
+     * @return bool
      */
-    public function getSupportModSubscriptions(): ?bool
+    public function getSupportModSubscriptions(): bool
     {
         return $this->container['support_mod_subscriptions'];
     }
@@ -276,11 +279,11 @@ class GameSupportedFeatures implements ModelInterface, ArrayAccess, JsonSerializ
     /**
      * Sets support_mod_subscriptions
      *
-     * @param bool|null $support_mod_subscriptions Whether mod subscriptions are supported for this game
+     * @param bool $support_mod_subscriptions Whether mod subscriptions are supported for this game
      *
      * @return $this
      */
-    public function setSupportModSubscriptions(?bool $support_mod_subscriptions): static
+    public function setSupportModSubscriptions(bool $support_mod_subscriptions): static
     {
         if (is_null($support_mod_subscriptions)) {
             throw new InvalidArgumentException('non-nullable support_mod_subscriptions cannot be null');

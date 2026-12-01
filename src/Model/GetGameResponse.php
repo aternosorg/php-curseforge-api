@@ -251,6 +251,9 @@ class GetGameResponse implements ModelInterface, ArrayAccess, JsonSerializable
     {
         $invalidProperties = [];
 
+        if ($this->container['data'] === null) {
+            $invalidProperties[] = "'data' can't be null";
+        }
         return $invalidProperties;
     }
 
@@ -266,9 +269,9 @@ class GetGameResponse implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets data
      *
-     * @return \Aternos\CurseForgeApi\Model\Game|null
+     * @return \Aternos\CurseForgeApi\Model\Game
      */
-    public function getData(): ?\Aternos\CurseForgeApi\Model\Game
+    public function getData(): \Aternos\CurseForgeApi\Model\Game
     {
         return $this->container['data'];
     }
@@ -276,11 +279,11 @@ class GetGameResponse implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets data
      *
-     * @param \Aternos\CurseForgeApi\Model\Game|null $data data
+     * @param \Aternos\CurseForgeApi\Model\Game $data data
      *
      * @return $this
      */
-    public function setData(?\Aternos\CurseForgeApi\Model\Game $data): static
+    public function setData(\Aternos\CurseForgeApi\Model\Game $data): static
     {
         if (is_null($data)) {
             throw new InvalidArgumentException('non-nullable data cannot be null');

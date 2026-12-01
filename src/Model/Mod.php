@@ -153,7 +153,7 @@ class Mod implements ModelInterface, ArrayAccess, JsonSerializable
         'categories' => false,
         'class_id' => true,
         'authors' => false,
-        'logo' => false,
+        'logo' => true,
         'screenshots' => false,
         'videos' => false,
         'main_file_id' => false,
@@ -475,6 +475,87 @@ class Mod implements ModelInterface, ArrayAccess, JsonSerializable
     {
         $invalidProperties = [];
 
+        if ($this->container['id'] === null) {
+            $invalidProperties[] = "'id' can't be null";
+        }
+        if ($this->container['game_id'] === null) {
+            $invalidProperties[] = "'game_id' can't be null";
+        }
+        if ($this->container['name'] === null) {
+            $invalidProperties[] = "'name' can't be null";
+        }
+        if ($this->container['slug'] === null) {
+            $invalidProperties[] = "'slug' can't be null";
+        }
+        if ($this->container['links'] === null) {
+            $invalidProperties[] = "'links' can't be null";
+        }
+        if ($this->container['summary'] === null) {
+            $invalidProperties[] = "'summary' can't be null";
+        }
+        if ($this->container['status'] === null) {
+            $invalidProperties[] = "'status' can't be null";
+        }
+        if ($this->container['download_count'] === null) {
+            $invalidProperties[] = "'download_count' can't be null";
+        }
+        if ($this->container['is_featured'] === null) {
+            $invalidProperties[] = "'is_featured' can't be null";
+        }
+        if ($this->container['primary_category_id'] === null) {
+            $invalidProperties[] = "'primary_category_id' can't be null";
+        }
+        if ($this->container['categories'] === null) {
+            $invalidProperties[] = "'categories' can't be null";
+        }
+        if ($this->container['class_id'] === null && !$this->isNullableSetToNull('class_id')) {
+            $invalidProperties[] = "'class_id' is required";
+        }
+        if ($this->container['authors'] === null) {
+            $invalidProperties[] = "'authors' can't be null";
+        }
+        if ($this->container['logo'] === null && !$this->isNullableSetToNull('logo')) {
+            $invalidProperties[] = "'logo' is required";
+        }
+        if ($this->container['screenshots'] === null) {
+            $invalidProperties[] = "'screenshots' can't be null";
+        }
+        if ($this->container['main_file_id'] === null) {
+            $invalidProperties[] = "'main_file_id' can't be null";
+        }
+        if ($this->container['latest_files'] === null) {
+            $invalidProperties[] = "'latest_files' can't be null";
+        }
+        if ($this->container['latest_files_indexes'] === null) {
+            $invalidProperties[] = "'latest_files_indexes' can't be null";
+        }
+        if ($this->container['latest_early_access_files_indexes'] === null) {
+            $invalidProperties[] = "'latest_early_access_files_indexes' can't be null";
+        }
+        if ($this->container['date_created'] === null) {
+            $invalidProperties[] = "'date_created' can't be null";
+        }
+        if ($this->container['date_modified'] === null) {
+            $invalidProperties[] = "'date_modified' can't be null";
+        }
+        if ($this->container['date_released'] === null) {
+            $invalidProperties[] = "'date_released' can't be null";
+        }
+        if ($this->container['allow_mod_distribution'] === null && !$this->isNullableSetToNull('allow_mod_distribution')) {
+            $invalidProperties[] = "'allow_mod_distribution' is required";
+        }
+        if ($this->container['game_popularity_rank'] === null) {
+            $invalidProperties[] = "'game_popularity_rank' can't be null";
+        }
+        if ($this->container['is_available'] === null) {
+            $invalidProperties[] = "'is_available' can't be null";
+        }
+        if ($this->container['thumbs_up_count'] === null) {
+            $invalidProperties[] = "'thumbs_up_count' can't be null";
+        }
+        if ($this->container['featured_project_tag'] === null) {
+            $invalidProperties[] = "'featured_project_tag' can't be null";
+        }
         return $invalidProperties;
     }
 
@@ -490,9 +571,9 @@ class Mod implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets id
      *
-     * @return int|null
+     * @return int
      */
-    public function getId(): ?int
+    public function getId(): int
     {
         return $this->container['id'];
     }
@@ -500,11 +581,11 @@ class Mod implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets id
      *
-     * @param int|null $id The mod id
+     * @param int $id The mod id
      *
      * @return $this
      */
-    public function setId(?int $id): static
+    public function setId(int $id): static
     {
         if (is_null($id)) {
             throw new InvalidArgumentException('non-nullable id cannot be null');
@@ -517,9 +598,9 @@ class Mod implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets game_id
      *
-     * @return int|null
+     * @return int
      */
-    public function getGameId(): ?int
+    public function getGameId(): int
     {
         return $this->container['game_id'];
     }
@@ -527,11 +608,11 @@ class Mod implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets game_id
      *
-     * @param int|null $game_id The game id this mod is for
+     * @param int $game_id The game id this mod is for
      *
      * @return $this
      */
-    public function setGameId(?int $game_id): static
+    public function setGameId(int $game_id): static
     {
         if (is_null($game_id)) {
             throw new InvalidArgumentException('non-nullable game_id cannot be null');
@@ -544,9 +625,9 @@ class Mod implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets name
      *
-     * @return string|null
+     * @return string
      */
-    public function getName(): ?string
+    public function getName(): string
     {
         return $this->container['name'];
     }
@@ -554,11 +635,11 @@ class Mod implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets name
      *
-     * @param string|null $name The name of the mod
+     * @param string $name The name of the mod
      *
      * @return $this
      */
-    public function setName(?string $name): static
+    public function setName(string $name): static
     {
         if (is_null($name)) {
             throw new InvalidArgumentException('non-nullable name cannot be null');
@@ -571,9 +652,9 @@ class Mod implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets slug
      *
-     * @return string|null
+     * @return string
      */
-    public function getSlug(): ?string
+    public function getSlug(): string
     {
         return $this->container['slug'];
     }
@@ -581,11 +662,11 @@ class Mod implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets slug
      *
-     * @param string|null $slug The mod slug that would appear in the URL
+     * @param string $slug The mod slug that would appear in the URL
      *
      * @return $this
      */
-    public function setSlug(?string $slug): static
+    public function setSlug(string $slug): static
     {
         if (is_null($slug)) {
             throw new InvalidArgumentException('non-nullable slug cannot be null');
@@ -598,9 +679,9 @@ class Mod implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets links
      *
-     * @return \Aternos\CurseForgeApi\Model\ModLinks|null
+     * @return \Aternos\CurseForgeApi\Model\ModLinks
      */
-    public function getLinks(): ?\Aternos\CurseForgeApi\Model\ModLinks
+    public function getLinks(): \Aternos\CurseForgeApi\Model\ModLinks
     {
         return $this->container['links'];
     }
@@ -608,11 +689,11 @@ class Mod implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets links
      *
-     * @param \Aternos\CurseForgeApi\Model\ModLinks|null $links links
+     * @param \Aternos\CurseForgeApi\Model\ModLinks $links links
      *
      * @return $this
      */
-    public function setLinks(?\Aternos\CurseForgeApi\Model\ModLinks $links): static
+    public function setLinks(\Aternos\CurseForgeApi\Model\ModLinks $links): static
     {
         if (is_null($links)) {
             throw new InvalidArgumentException('non-nullable links cannot be null');
@@ -625,9 +706,9 @@ class Mod implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets summary
      *
-     * @return string|null
+     * @return string
      */
-    public function getSummary(): ?string
+    public function getSummary(): string
     {
         return $this->container['summary'];
     }
@@ -635,11 +716,11 @@ class Mod implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets summary
      *
-     * @param string|null $summary Mod summary
+     * @param string $summary Mod summary
      *
      * @return $this
      */
-    public function setSummary(?string $summary): static
+    public function setSummary(string $summary): static
     {
         if (is_null($summary)) {
             throw new InvalidArgumentException('non-nullable summary cannot be null');
@@ -652,9 +733,9 @@ class Mod implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets status
      *
-     * @return \Aternos\CurseForgeApi\Model\ModStatus|null
+     * @return \Aternos\CurseForgeApi\Model\ModStatus
      */
-    public function getStatus(): ?\Aternos\CurseForgeApi\Model\ModStatus
+    public function getStatus(): \Aternos\CurseForgeApi\Model\ModStatus
     {
         return $this->container['status'];
     }
@@ -662,11 +743,11 @@ class Mod implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets status
      *
-     * @param \Aternos\CurseForgeApi\Model\ModStatus|null $status status
+     * @param \Aternos\CurseForgeApi\Model\ModStatus $status status
      *
      * @return $this
      */
-    public function setStatus(?\Aternos\CurseForgeApi\Model\ModStatus $status): static
+    public function setStatus(\Aternos\CurseForgeApi\Model\ModStatus $status): static
     {
         if (is_null($status)) {
             throw new InvalidArgumentException('non-nullable status cannot be null');
@@ -679,9 +760,9 @@ class Mod implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets download_count
      *
-     * @return int|null
+     * @return int
      */
-    public function getDownloadCount(): ?int
+    public function getDownloadCount(): int
     {
         return $this->container['download_count'];
     }
@@ -689,11 +770,11 @@ class Mod implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets download_count
      *
-     * @param int|null $download_count Number of downloads for the mod
+     * @param int $download_count Number of downloads for the mod
      *
      * @return $this
      */
-    public function setDownloadCount(?int $download_count): static
+    public function setDownloadCount(int $download_count): static
     {
         if (is_null($download_count)) {
             throw new InvalidArgumentException('non-nullable download_count cannot be null');
@@ -706,9 +787,9 @@ class Mod implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets is_featured
      *
-     * @return bool|null
+     * @return bool
      */
-    public function getIsFeatured(): ?bool
+    public function getIsFeatured(): bool
     {
         return $this->container['is_featured'];
     }
@@ -716,11 +797,11 @@ class Mod implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets is_featured
      *
-     * @param bool|null $is_featured Whether the mod is included in the featured mods list
+     * @param bool $is_featured Whether the mod is included in the featured mods list
      *
      * @return $this
      */
-    public function setIsFeatured(?bool $is_featured): static
+    public function setIsFeatured(bool $is_featured): static
     {
         if (is_null($is_featured)) {
             throw new InvalidArgumentException('non-nullable is_featured cannot be null');
@@ -733,9 +814,9 @@ class Mod implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets primary_category_id
      *
-     * @return int|null
+     * @return int
      */
-    public function getPrimaryCategoryId(): ?int
+    public function getPrimaryCategoryId(): int
     {
         return $this->container['primary_category_id'];
     }
@@ -743,11 +824,11 @@ class Mod implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets primary_category_id
      *
-     * @param int|null $primary_category_id The main category of the mod as it was chosen by the mod author
+     * @param int $primary_category_id The main category of the mod as it was chosen by the mod author
      *
      * @return $this
      */
-    public function setPrimaryCategoryId(?int $primary_category_id): static
+    public function setPrimaryCategoryId(int $primary_category_id): static
     {
         if (is_null($primary_category_id)) {
             throw new InvalidArgumentException('non-nullable primary_category_id cannot be null');
@@ -760,9 +841,9 @@ class Mod implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets categories
      *
-     * @return \Aternos\CurseForgeApi\Model\Category[]|null
+     * @return \Aternos\CurseForgeApi\Model\Category[]
      */
-    public function getCategories(): ?array
+    public function getCategories(): array
     {
         return $this->container['categories'];
     }
@@ -770,11 +851,11 @@ class Mod implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets categories
      *
-     * @param \Aternos\CurseForgeApi\Model\Category[]|null $categories List of categories that this mod is related to
+     * @param \Aternos\CurseForgeApi\Model\Category[] $categories List of categories that this mod is related to
      *
      * @return $this
      */
-    public function setCategories(?array $categories): static
+    public function setCategories(array $categories): static
     {
         if (is_null($categories)) {
             throw new InvalidArgumentException('non-nullable categories cannot be null');
@@ -821,9 +902,9 @@ class Mod implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets authors
      *
-     * @return \Aternos\CurseForgeApi\Model\ModAuthor[]|null
+     * @return \Aternos\CurseForgeApi\Model\ModAuthor[]
      */
-    public function getAuthors(): ?array
+    public function getAuthors(): array
     {
         return $this->container['authors'];
     }
@@ -831,11 +912,11 @@ class Mod implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets authors
      *
-     * @param \Aternos\CurseForgeApi\Model\ModAuthor[]|null $authors List of the mod's authors
+     * @param \Aternos\CurseForgeApi\Model\ModAuthor[] $authors List of the mod's authors
      *
      * @return $this
      */
-    public function setAuthors(?array $authors): static
+    public function setAuthors(array $authors): static
     {
         if (is_null($authors)) {
             throw new InvalidArgumentException('non-nullable authors cannot be null');
@@ -865,7 +946,14 @@ class Mod implements ModelInterface, ArrayAccess, JsonSerializable
     public function setLogo(?\Aternos\CurseForgeApi\Model\ModAsset $logo): static
     {
         if (is_null($logo)) {
-            throw new InvalidArgumentException('non-nullable logo cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'logo');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('logo', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
         $this->container['logo'] = $logo;
 
@@ -875,9 +963,9 @@ class Mod implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets screenshots
      *
-     * @return \Aternos\CurseForgeApi\Model\ModAsset[]|null
+     * @return \Aternos\CurseForgeApi\Model\ModAsset[]
      */
-    public function getScreenshots(): ?array
+    public function getScreenshots(): array
     {
         return $this->container['screenshots'];
     }
@@ -885,11 +973,11 @@ class Mod implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets screenshots
      *
-     * @param \Aternos\CurseForgeApi\Model\ModAsset[]|null $screenshots List of screenshots assets
+     * @param \Aternos\CurseForgeApi\Model\ModAsset[] $screenshots List of screenshots assets
      *
      * @return $this
      */
-    public function setScreenshots(?array $screenshots): static
+    public function setScreenshots(array $screenshots): static
     {
         if (is_null($screenshots)) {
             throw new InvalidArgumentException('non-nullable screenshots cannot be null');
@@ -929,9 +1017,9 @@ class Mod implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets main_file_id
      *
-     * @return int|null
+     * @return int
      */
-    public function getMainFileId(): ?int
+    public function getMainFileId(): int
     {
         return $this->container['main_file_id'];
     }
@@ -939,11 +1027,11 @@ class Mod implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets main_file_id
      *
-     * @param int|null $main_file_id The id of the main file of the mod
+     * @param int $main_file_id The id of the main file of the mod
      *
      * @return $this
      */
-    public function setMainFileId(?int $main_file_id): static
+    public function setMainFileId(int $main_file_id): static
     {
         if (is_null($main_file_id)) {
             throw new InvalidArgumentException('non-nullable main_file_id cannot be null');
@@ -956,9 +1044,9 @@ class Mod implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets latest_files
      *
-     * @return \Aternos\CurseForgeApi\Model\File[]|null
+     * @return \Aternos\CurseForgeApi\Model\File[]
      */
-    public function getLatestFiles(): ?array
+    public function getLatestFiles(): array
     {
         return $this->container['latest_files'];
     }
@@ -966,11 +1054,11 @@ class Mod implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets latest_files
      *
-     * @param \Aternos\CurseForgeApi\Model\File[]|null $latest_files List of latest files of the mod
+     * @param \Aternos\CurseForgeApi\Model\File[] $latest_files List of latest files of the mod
      *
      * @return $this
      */
-    public function setLatestFiles(?array $latest_files): static
+    public function setLatestFiles(array $latest_files): static
     {
         if (is_null($latest_files)) {
             throw new InvalidArgumentException('non-nullable latest_files cannot be null');
@@ -1017,9 +1105,9 @@ class Mod implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets latest_files_indexes
      *
-     * @return \Aternos\CurseForgeApi\Model\FileIndex[]|null
+     * @return \Aternos\CurseForgeApi\Model\FileIndex[]
      */
-    public function getLatestFilesIndexes(): ?array
+    public function getLatestFilesIndexes(): array
     {
         return $this->container['latest_files_indexes'];
     }
@@ -1027,11 +1115,11 @@ class Mod implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets latest_files_indexes
      *
-     * @param \Aternos\CurseForgeApi\Model\FileIndex[]|null $latest_files_indexes List of file related details for the latest files of the mod
+     * @param \Aternos\CurseForgeApi\Model\FileIndex[] $latest_files_indexes List of file related details for the latest files of the mod
      *
      * @return $this
      */
-    public function setLatestFilesIndexes(?array $latest_files_indexes): static
+    public function setLatestFilesIndexes(array $latest_files_indexes): static
     {
         if (is_null($latest_files_indexes)) {
             throw new InvalidArgumentException('non-nullable latest_files_indexes cannot be null');
@@ -1044,9 +1132,9 @@ class Mod implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets latest_early_access_files_indexes
      *
-     * @return \Aternos\CurseForgeApi\Model\FileIndex[]|null
+     * @return \Aternos\CurseForgeApi\Model\FileIndex[]
      */
-    public function getLatestEarlyAccessFilesIndexes(): ?array
+    public function getLatestEarlyAccessFilesIndexes(): array
     {
         return $this->container['latest_early_access_files_indexes'];
     }
@@ -1054,11 +1142,11 @@ class Mod implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets latest_early_access_files_indexes
      *
-     * @param \Aternos\CurseForgeApi\Model\FileIndex[]|null $latest_early_access_files_indexes List of file related details for the latest early access files of the mod
+     * @param \Aternos\CurseForgeApi\Model\FileIndex[] $latest_early_access_files_indexes List of file related details for the latest early access files of the mod
      *
      * @return $this
      */
-    public function setLatestEarlyAccessFilesIndexes(?array $latest_early_access_files_indexes): static
+    public function setLatestEarlyAccessFilesIndexes(array $latest_early_access_files_indexes): static
     {
         if (is_null($latest_early_access_files_indexes)) {
             throw new InvalidArgumentException('non-nullable latest_early_access_files_indexes cannot be null');
@@ -1071,9 +1159,9 @@ class Mod implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets date_created
      *
-     * @return \DateTime|null
+     * @return \DateTime
      */
-    public function getDateCreated(): ?\DateTime
+    public function getDateCreated(): \DateTime
     {
         return $this->container['date_created'];
     }
@@ -1081,11 +1169,11 @@ class Mod implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets date_created
      *
-     * @param \DateTime|null $date_created The creation date of the mod
+     * @param \DateTime $date_created The creation date of the mod
      *
      * @return $this
      */
-    public function setDateCreated(?\DateTime $date_created): static
+    public function setDateCreated(\DateTime $date_created): static
     {
         if (is_null($date_created)) {
             throw new InvalidArgumentException('non-nullable date_created cannot be null');
@@ -1098,9 +1186,9 @@ class Mod implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets date_modified
      *
-     * @return \DateTime|null
+     * @return \DateTime
      */
-    public function getDateModified(): ?\DateTime
+    public function getDateModified(): \DateTime
     {
         return $this->container['date_modified'];
     }
@@ -1108,11 +1196,11 @@ class Mod implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets date_modified
      *
-     * @param \DateTime|null $date_modified The last time the mod was modified
+     * @param \DateTime $date_modified The last time the mod was modified
      *
      * @return $this
      */
-    public function setDateModified(?\DateTime $date_modified): static
+    public function setDateModified(\DateTime $date_modified): static
     {
         if (is_null($date_modified)) {
             throw new InvalidArgumentException('non-nullable date_modified cannot be null');
@@ -1125,9 +1213,9 @@ class Mod implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets date_released
      *
-     * @return \DateTime|null
+     * @return \DateTime
      */
-    public function getDateReleased(): ?\DateTime
+    public function getDateReleased(): \DateTime
     {
         return $this->container['date_released'];
     }
@@ -1135,11 +1223,11 @@ class Mod implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets date_released
      *
-     * @param \DateTime|null $date_released The release date of the mod
+     * @param \DateTime $date_released The release date of the mod
      *
      * @return $this
      */
-    public function setDateReleased(?\DateTime $date_released): static
+    public function setDateReleased(\DateTime $date_released): static
     {
         if (is_null($date_released)) {
             throw new InvalidArgumentException('non-nullable date_released cannot be null');
@@ -1186,9 +1274,9 @@ class Mod implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets game_popularity_rank
      *
-     * @return int|null
+     * @return int
      */
-    public function getGamePopularityRank(): ?int
+    public function getGamePopularityRank(): int
     {
         return $this->container['game_popularity_rank'];
     }
@@ -1196,11 +1284,11 @@ class Mod implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets game_popularity_rank
      *
-     * @param int|null $game_popularity_rank The mod popularity rank for the game
+     * @param int $game_popularity_rank The mod popularity rank for the game
      *
      * @return $this
      */
-    public function setGamePopularityRank(?int $game_popularity_rank): static
+    public function setGamePopularityRank(int $game_popularity_rank): static
     {
         if (is_null($game_popularity_rank)) {
             throw new InvalidArgumentException('non-nullable game_popularity_rank cannot be null');
@@ -1213,9 +1301,9 @@ class Mod implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets is_available
      *
-     * @return bool|null
+     * @return bool
      */
-    public function getIsAvailable(): ?bool
+    public function getIsAvailable(): bool
     {
         return $this->container['is_available'];
     }
@@ -1223,11 +1311,11 @@ class Mod implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets is_available
      *
-     * @param bool|null $is_available Is the mod available for search. This can be false when a mod is experimental, in a deleted state or has only alpha files
+     * @param bool $is_available Is the mod available for search. This can be false when a mod is experimental, in a deleted state or has only alpha files
      *
      * @return $this
      */
-    public function setIsAvailable(?bool $is_available): static
+    public function setIsAvailable(bool $is_available): static
     {
         if (is_null($is_available)) {
             throw new InvalidArgumentException('non-nullable is_available cannot be null');
@@ -1240,9 +1328,9 @@ class Mod implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets thumbs_up_count
      *
-     * @return int|null
+     * @return int
      */
-    public function getThumbsUpCount(): ?int
+    public function getThumbsUpCount(): int
     {
         return $this->container['thumbs_up_count'];
     }
@@ -1250,11 +1338,11 @@ class Mod implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets thumbs_up_count
      *
-     * @param int|null $thumbs_up_count The mod's thumbs up count
+     * @param int $thumbs_up_count The mod's thumbs up count
      *
      * @return $this
      */
-    public function setThumbsUpCount(?int $thumbs_up_count): static
+    public function setThumbsUpCount(int $thumbs_up_count): static
     {
         if (is_null($thumbs_up_count)) {
             throw new InvalidArgumentException('non-nullable thumbs_up_count cannot be null');
@@ -1382,9 +1470,9 @@ class Mod implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets featured_project_tag
      *
-     * @return \Aternos\CurseForgeApi\Model\ClientFeaturedProjectTag|null
+     * @return \Aternos\CurseForgeApi\Model\ClientFeaturedProjectTag
      */
-    public function getFeaturedProjectTag(): ?\Aternos\CurseForgeApi\Model\ClientFeaturedProjectTag
+    public function getFeaturedProjectTag(): \Aternos\CurseForgeApi\Model\ClientFeaturedProjectTag
     {
         return $this->container['featured_project_tag'];
     }
@@ -1392,11 +1480,11 @@ class Mod implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets featured_project_tag
      *
-     * @param \Aternos\CurseForgeApi\Model\ClientFeaturedProjectTag|null $featured_project_tag featured_project_tag
+     * @param \Aternos\CurseForgeApi\Model\ClientFeaturedProjectTag $featured_project_tag featured_project_tag
      *
      * @return $this
      */
-    public function setFeaturedProjectTag(?\Aternos\CurseForgeApi\Model\ClientFeaturedProjectTag $featured_project_tag): static
+    public function setFeaturedProjectTag(\Aternos\CurseForgeApi\Model\ClientFeaturedProjectTag $featured_project_tag): static
     {
         if (is_null($featured_project_tag)) {
             throw new InvalidArgumentException('non-nullable featured_project_tag cannot be null');

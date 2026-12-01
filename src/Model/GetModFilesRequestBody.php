@@ -251,6 +251,9 @@ class GetModFilesRequestBody implements ModelInterface, ArrayAccess, JsonSeriali
     {
         $invalidProperties = [];
 
+        if ($this->container['file_ids'] === null) {
+            $invalidProperties[] = "'file_ids' can't be null";
+        }
         return $invalidProperties;
     }
 
@@ -266,9 +269,9 @@ class GetModFilesRequestBody implements ModelInterface, ArrayAccess, JsonSeriali
     /**
      * Gets file_ids
      *
-     * @return int[]|null
+     * @return int[]
      */
-    public function getFileIds(): ?array
+    public function getFileIds(): array
     {
         return $this->container['file_ids'];
     }
@@ -276,11 +279,11 @@ class GetModFilesRequestBody implements ModelInterface, ArrayAccess, JsonSeriali
     /**
      * Sets file_ids
      *
-     * @param int[]|null $file_ids file_ids
+     * @param int[] $file_ids file_ids
      *
      * @return $this
      */
-    public function setFileIds(?array $file_ids): static
+    public function setFileIds(array $file_ids): static
     {
         if (is_null($file_ids)) {
             throw new InvalidArgumentException('non-nullable file_ids cannot be null');

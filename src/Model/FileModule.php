@@ -78,7 +78,7 @@ class FileModule implements ModelInterface, ArrayAccess, JsonSerializable
      * @var array<string, bool>
      */
     protected static array $openAPINullables = [
-        'name' => false,
+        'name' => true,
         'fingerprint' => false
     ];
 
@@ -258,6 +258,12 @@ class FileModule implements ModelInterface, ArrayAccess, JsonSerializable
     {
         $invalidProperties = [];
 
+        if ($this->container['name'] === null && !$this->isNullableSetToNull('name')) {
+            $invalidProperties[] = "'name' is required";
+        }
+        if ($this->container['fingerprint'] === null) {
+            $invalidProperties[] = "'fingerprint' can't be null";
+        }
         return $invalidProperties;
     }
 
@@ -290,7 +296,14 @@ class FileModule implements ModelInterface, ArrayAccess, JsonSerializable
     public function setName(?string $name): static
     {
         if (is_null($name)) {
-            throw new InvalidArgumentException('non-nullable name cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'name');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('name', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
         $this->container['name'] = $name;
 
@@ -300,9 +313,9 @@ class FileModule implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets fingerprint
      *
-     * @return int|null
+     * @return int
      */
-    public function getFingerprint(): ?int
+    public function getFingerprint(): int
     {
         return $this->container['fingerprint'];
     }
@@ -310,11 +323,11 @@ class FileModule implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets fingerprint
      *
-     * @param int|null $fingerprint fingerprint
+     * @param int $fingerprint fingerprint
      *
      * @return $this
      */
-    public function setFingerprint(?int $fingerprint): static
+    public function setFingerprint(int $fingerprint): static
     {
         if (is_null($fingerprint)) {
             throw new InvalidArgumentException('non-nullable fingerprint cannot be null');

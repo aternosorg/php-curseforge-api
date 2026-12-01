@@ -78,8 +78,8 @@ class CookerInfo implements ModelInterface, ArrayAccess, JsonSerializable
      * @var array<string, bool>
      */
     protected static array $openAPINullables = [
-        'cooker_version' => false,
-        'cooker_revision' => false
+        'cooker_version' => true,
+        'cooker_revision' => true
     ];
 
     /**
@@ -258,6 +258,12 @@ class CookerInfo implements ModelInterface, ArrayAccess, JsonSerializable
     {
         $invalidProperties = [];
 
+        if ($this->container['cooker_version'] === null && !$this->isNullableSetToNull('cooker_version')) {
+            $invalidProperties[] = "'cooker_version' is required";
+        }
+        if ($this->container['cooker_revision'] === null && !$this->isNullableSetToNull('cooker_revision')) {
+            $invalidProperties[] = "'cooker_revision' is required";
+        }
         return $invalidProperties;
     }
 
@@ -290,7 +296,14 @@ class CookerInfo implements ModelInterface, ArrayAccess, JsonSerializable
     public function setCookerVersion(?string $cooker_version): static
     {
         if (is_null($cooker_version)) {
-            throw new InvalidArgumentException('non-nullable cooker_version cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'cooker_version');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('cooker_version', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
         $this->container['cooker_version'] = $cooker_version;
 
@@ -317,7 +330,14 @@ class CookerInfo implements ModelInterface, ArrayAccess, JsonSerializable
     public function setCookerRevision(?string $cooker_revision): static
     {
         if (is_null($cooker_revision)) {
-            throw new InvalidArgumentException('non-nullable cooker_revision cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'cooker_revision');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('cooker_revision', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
         $this->container['cooker_revision'] = $cooker_revision;
 

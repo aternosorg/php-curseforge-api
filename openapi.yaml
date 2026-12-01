@@ -1018,6 +1018,8 @@ components:
         - BisectTwo
     ApiResponseOfListOfMinecraftGameVersion:
       type: object
+      required:
+        - data
       properties:
         data:
           type: array
@@ -1025,6 +1027,8 @@ components:
             $ref: '#/components/schemas/MinecraftGameVersion'
     ApiResponseOfListOfMinecraftModLoaderIndex:
       type: object
+      required:
+        - data
       properties:
         data:
           type: array
@@ -1032,16 +1036,28 @@ components:
             $ref: '#/components/schemas/MinecraftModLoaderIndex'
     ApiResponseOfMinecraftGameVersion:
       type: object
+      required:
+        - data
       properties:
         data:
           $ref: '#/components/schemas/MinecraftGameVersion'
     ApiResponseOfMinecraftModLoaderVersion:
       type: object
+      required:
+        - data
       properties:
         data:
           $ref: '#/components/schemas/MinecraftModLoaderVersion'
     Category:
       type: object
+      required:
+        - id
+        - gameId
+        - name
+        - slug
+        - url
+        - iconUrl
+        - dateModified
       properties:
         id:
           type: integer
@@ -1062,6 +1078,7 @@ components:
           format: uri
           description: The category URL
         iconUrl:
+          nullable: true
           type: string
           format: uri
           description: URL for the category icon
@@ -1109,11 +1126,16 @@ components:
         - Popular
     CookerInfo:
       type: object
+      required:
+        - cookerVersion
+        - cookerRevision
       properties:
         cookerVersion:
+          nullable: true
           type: string
           description: The version of the cooker that processed this file
         cookerRevision:
+          nullable: true
           type: string
           description: The revision of the cooker that processed this file
     CoreApiStatus:
@@ -1156,6 +1178,10 @@ components:
         - Live
     FeaturedModsResponse:
       type: object
+      required:
+        - featured
+        - popular
+        - recentlyUpdated
       properties:
         featured:
           type: array
@@ -1171,6 +1197,27 @@ components:
             $ref: '#/components/schemas/Mod'
     File:
       type: object
+      required:
+        - id
+        - gameId
+        - modId
+        - isAvailable
+        - displayName
+        - fileName
+        - releaseType
+        - fileStatus
+        - hashes
+        - fileDate
+        - fileLength
+        - downloadCount
+        - downloadUrl
+        - gameVersions
+        - sortableGameVersions
+        - dependencies
+        - alternateFileId
+        - isServerPack
+        - fileFingerprint
+        - modules
       properties:
         id:
           type: integer
@@ -1274,6 +1321,9 @@ components:
           $ref: '#/components/schemas/CookerInfo'
     FileDependency:
       type: object
+      required:
+        - modId
+        - relationType
       properties:
         modId:
           type: integer
@@ -1282,6 +1332,9 @@ components:
           $ref: '#/components/schemas/FileRelationType'
     FileHash:
       type: object
+      required:
+        - value
+        - algo
       properties:
         value:
           type: string
@@ -1289,6 +1342,12 @@ components:
           $ref: '#/components/schemas/HashAlgo'
     FileIndex:
       type: object
+      required:
+        - gameVersion
+        - fileId
+        - filename
+        - releaseType
+        - gameVersionTypeId
       properties:
         gameVersion:
           type: string
@@ -1304,11 +1363,17 @@ components:
           format: int32
           nullable: true
         modLoader:
-          $ref: '#/components/schemas/ModLoaderType'
+          nullable: true
+          allOf:
+            - $ref: '#/components/schemas/ModLoaderType'
     FileModule:
       type: object
+      required:
+        - name
+        - fingerprint
       properties:
         name:
+          nullable: true
           type: string
         fingerprint:
           type: integer
@@ -1430,6 +1495,11 @@ components:
         - PostProcessing
     FingerprintFuzzyMatch:
       type: object
+      required:
+        - id
+        - file
+        - latestFiles
+        - fingerprints
       properties:
         id:
           type: integer
@@ -1447,6 +1517,8 @@ components:
             format: int64
     FingerprintFuzzyMatchResult:
       type: object
+      required:
+        - fuzzyMatches
       properties:
         fuzzyMatches:
           type: array
@@ -1454,6 +1526,10 @@ components:
             $ref: '#/components/schemas/FingerprintFuzzyMatch'
     FingerprintMatch:
       type: object
+      required:
+        - id
+        - file
+        - latestFiles
       properties:
         id:
           type: integer
@@ -1466,6 +1542,14 @@ components:
             $ref: '#/components/schemas/File'
     FingerprintMatchesResult:
       type: object
+      required:
+        - isCacheBuilt
+        - exactMatches
+        - exactFingerprints
+        - partialMatches
+        - partialMatchFingerprints
+        - installedFingerprints
+        - unmatchedFingerprints
       properties:
         isCacheBuilt:
           type: boolean
@@ -1495,12 +1579,16 @@ components:
             type: integer
             format: int64
         unmatchedFingerprints:
+          nullable: true
           type: array
           items:
             type: integer
             format: int64
     FolderFingerprint:
       type: object
+      required:
+        - foldername
+        - fingerprints
       properties:
         foldername:
           type: string
@@ -1511,6 +1599,15 @@ components:
             format: int64
     Game:
       type: object
+      required:
+        - id
+        - name
+        - slug
+        - dateModified
+        - assets
+        - status
+        - apiStatus
+        - supportedFeatures
       properties:
         id:
           type: integer
@@ -1532,24 +1629,35 @@ components:
           $ref: '#/components/schemas/GameSupportedFeatures'
     GameAssets:
       type: object
+      required:
+        - iconUrl
+        - tileUrl
+        - coverUrl
       properties:
         iconUrl:
+          nullable: true
           type: string
           format: uri
         tileUrl:
           type: string
           format: uri
         coverUrl:
+          nullable: true
           type: string
           format: uri
     GameSupportedFeatures:
       type: object
+      required:
+        - supportModSubscriptions
       properties:
         supportModSubscriptions:
           type: boolean
           description: Whether mod subscriptions are supported for this game
     GameVersionsByType:
       type: object
+      required:
+        - type
+        - versions
       properties:
         type:
           type: integer
@@ -1560,6 +1668,9 @@ components:
             type: string
     GameVersionsByTypeV2:
       type: object
+      required:
+        - type
+        - versions
       properties:
         type:
           type: integer
@@ -1570,6 +1681,10 @@ components:
             $ref: '#/components/schemas/GameVersion'
     GameVersion:
       type: object
+      required:
+        - id
+        - name
+        - slug
       properties:
         id:
           type: integer
@@ -1595,6 +1710,13 @@ components:
         - New
     GameVersionType:
       type: object
+      required:
+        - id
+        - gameId
+        - name
+        - slug
+        - isSyncable
+        - status
       properties:
         id:
           type: integer
@@ -1624,6 +1746,8 @@ components:
         - Deleted
     GetCategoriesResponse:
       type: object
+      required:
+        - data
       properties:
         data:
           type: array
@@ -1632,11 +1756,15 @@ components:
           description: The response data
     GetFeaturedModsResponse:
       type: object
+      required:
+        - data
       properties:
         data:
           $ref: '#/components/schemas/FeaturedModsResponse'
     GetFilesResponse:
       type: object
+      required:
+        - data
       properties:
         data:
           type: array
@@ -1644,21 +1772,30 @@ components:
             $ref: '#/components/schemas/File'
     GetFingerprintMatchesResponse:
       type: object
+      required:
+        - data
       properties:
         data:
           $ref: '#/components/schemas/FingerprintMatchesResult'
     GetFingerprintFuzzyMatchesResponse:
       type: object
+      required:
+        - data
       properties:
         data:
           $ref: '#/components/schemas/FingerprintFuzzyMatchResult'
     GetGameResponse:
       type: object
+      required:
+        - data
       properties:
         data:
           $ref: '#/components/schemas/Game'
     GetGamesResponse:
       type: object
+      required:
+        - data
+        - pagination
       properties:
         data:
           type: array
@@ -1669,21 +1806,30 @@ components:
           $ref: '#/components/schemas/Pagination'
     GetModFileChangelogResponse:
       type: object
+      required:
+        - data
       properties:
         data:
           type: string
     GetModFileDownloadURLResponse:
       type: object
+      required:
+        - data
       properties:
         data:
           type: string
     GetModFileResponse:
       type: object
+      required:
+        - data
       properties:
         data:
           $ref: '#/components/schemas/File'
     GetModFilesResponse:
       type: object
+      required:
+        - data
+        - pagination
       properties:
         data:
           type: array
@@ -1694,11 +1840,15 @@ components:
           $ref: '#/components/schemas/Pagination'
     GetModResponse:
       type: object
+      required:
+        - data
       properties:
         data:
           $ref: '#/components/schemas/Mod'
     GetModsResponse:
       type: object
+      required:
+        - data
       properties:
         data:
           type: array
@@ -1706,6 +1856,8 @@ components:
             $ref: '#/components/schemas/Mod'
     GetVersionTypesResponse:
       type: object
+      required:
+        - data
       properties:
         data:
           type: array
@@ -1714,6 +1866,8 @@ components:
           description: The response data
     GetVersionsResponse:
       type: object
+      required:
+        - data
       properties:
         data:
           type: array
@@ -1722,6 +1876,8 @@ components:
           description: The response data
     GetVersionsV2Response:
       type: object
+      required:
+        - data
       properties:
         data:
           type: array
@@ -1730,6 +1886,9 @@ components:
           description: The response data
     GetFeaturedModsRequestBody:
       type: object
+      required:
+        - gameId
+        - excludedModIds
       properties:
         gameId:
           type: integer
@@ -1747,6 +1906,8 @@ components:
           type: boolean
     GetFingerprintMatchesRequestBody:
       type: object
+      required:
+        - fingerprints
       properties:
         fingerprints:
           description: list of murmur2 hashes with seed 1
@@ -1756,6 +1917,9 @@ components:
             format: int64
     GetFuzzyMatchesRequestBody:
       type: object
+      required:
+        - gameId
+        - fingerprints
       properties:
         gameId:
           type: integer
@@ -1766,6 +1930,8 @@ components:
             $ref: '#/components/schemas/FolderFingerprint'
     GetModFilesRequestBody:
       type: object
+      required:
+        - fileIds
       properties:
         fileIds:
           type: array
@@ -1774,6 +1940,8 @@ components:
             format: int32
     GetModsByIdsListRequestBody:
       type: object
+      required:
+        - modIds
       properties:
         modIds:
           type: array
@@ -1803,6 +1971,17 @@ components:
         - Md5
     MinecraftGameVersion:
       type: object
+      required:
+        - id
+        - gameVersionId
+        - versionString
+        - jarDownloadUrl
+        - jsonDownloadUrl
+        - approved
+        - dateModified
+        - gameVersionTypeId
+        - gameVersionStatus
+        - gameVersionTypeStatus
       properties:
         id:
           type: integer
@@ -1832,6 +2011,12 @@ components:
           $ref: '#/components/schemas/GameVersionTypeStatus'
     MinecraftModLoaderIndex:
       type: object
+      required:
+        - name
+        - gameVersion
+        - latest
+        - recommended
+        - dateModified
       properties:
         name:
           type: string
@@ -1845,9 +2030,39 @@ components:
           type: string
           format: date-time
         type:
-          $ref: '#/components/schemas/ModLoaderType'
+          nullable: true
+          allOf:
+            - $ref: '#/components/schemas/ModLoaderType'
     MinecraftModLoaderVersion:
       type: object
+      required:
+        - id
+        - gameVersionId
+        - minecraftGameVersionId
+        - forgeVersion
+        - name
+        - type
+        - downloadUrl
+        - filename
+        - installMethod
+        - latest
+        - recommended
+        - approved
+        - dateModified
+        - mavenVersionString
+        - versionJson
+        - librariesInstallLocation
+        - minecraftVersion
+        - additionalFilesJson
+        - modLoaderGameVersionId
+        - modLoaderGameVersionTypeId
+        - modLoaderGameVersionStatus
+        - modLoaderGameVersionTypeStatus
+        - mcGameVersionId
+        - mcGameVersionTypeId
+        - mcGameVersionStatus
+        - mcGameVersionTypeStatus
+        - installProfileJson
       properties:
         id:
           type: integer
@@ -1881,14 +2096,18 @@ components:
           type: string
           format: date-time
         mavenVersionString:
+          nullable: true
           type: string
         versionJson:
+          nullable: true
           type: string
         librariesInstallLocation:
+          nullable: true
           type: string
         minecraftVersion:
           type: string
         additionalFilesJson:
+          nullable: true
           type: string
         modLoaderGameVersionId:
           type: integer
@@ -1911,9 +2130,38 @@ components:
         mcGameVersionTypeStatus:
           $ref: '#/components/schemas/GameVersionTypeStatus'
         installProfileJson:
+          nullable: true
           type: string
     Mod:
       type: object
+      required:
+        - id
+        - gameId
+        - name
+        - slug
+        - links
+        - summary
+        - status
+        - downloadCount
+        - isFeatured
+        - primaryCategoryId
+        - categories
+        - classId
+        - authors
+        - logo
+        - screenshots
+        - mainFileId
+        - latestFiles
+        - latestFilesIndexes
+        - latestEarlyAccessFilesIndexes
+        - dateCreated
+        - dateModified
+        - dateReleased
+        - allowModDistribution
+        - gamePopularityRank
+        - isAvailable
+        - thumbsUpCount
+        - featuredProjectTag
       properties:
         id:
           type: integer
@@ -1963,7 +2211,9 @@ components:
             $ref: '#/components/schemas/ModAuthor'
           description: List of the mod's authors
         logo:
-          $ref: '#/components/schemas/ModAsset'
+          nullable: true
+          allOf:
+            - $ref: '#/components/schemas/ModAsset'
         screenshots:
           type: array
           items:
@@ -2042,6 +2292,13 @@ components:
           $ref: '#/components/schemas/ClientFeaturedProjectTag'
     ModAsset:
       type: object
+      required:
+        - id
+        - modId
+        - title
+        - description
+        - thumbnailUrl
+        - url
       properties:
         id:
           type: integer
@@ -2061,6 +2318,11 @@ components:
           format: uri
     ModAuthor:
       type: object
+      required:
+        - id
+        - name
+        - url
+        - avatarUrl
       properties:
         id:
           type: integer
@@ -2071,10 +2333,13 @@ components:
           type: string
           format: uri
         avatarUrl:
+          nullable: true
           type: string
           format: uri
     ModDescriptionResponse:
       type: object
+      required:
+        - data
       properties:
         data:
           type: string
@@ -2082,17 +2347,25 @@ components:
     ModLinks:
       description: Relevant links for the mod such as Issue tracker and Wiki
       type: object
+      required:
+        - websiteUrl
+        - wikiUrl
+        - issuesUrl
+        - sourceUrl
       properties:
         websiteUrl:
           type: string
           format: uri
         wikiUrl:
+          nullable: true
           type: string
           format: uri
         issuesUrl:
+          nullable: true
           type: string
           format: uri
         sourceUrl:
+          nullable: true
           type: string
           format: uri
     ModLoaderInstallMethod:
@@ -2227,6 +2500,11 @@ components:
     Pagination:
       type: object
       description: The response pagination information
+      required:
+        - index
+        - pageSize
+        - resultCount
+        - totalCount
       properties:
         index:
           type: integer
@@ -2309,6 +2587,11 @@ components:
         - Free
     RatingDetails:
       type: object
+      required:
+        - rating
+        - totalRatings
+        - positiveRatings
+        - score
       properties:
         rating:
           type: number
@@ -2361,6 +2644,9 @@ components:
         - OverwhelminglyNegative
     SearchModsResponse:
       type: object
+      required:
+        - data
+        - pagination
       properties:
         data:
           type: array
@@ -2371,6 +2657,11 @@ components:
           $ref: '#/components/schemas/Pagination'
     ServerAffiliation:
       type: object
+      required:
+        - isEnabled
+        - isDefaultBanner
+        - hasDiscount
+        - affiliationService
       properties:
         isEnabled:
           type: boolean
@@ -2391,6 +2682,9 @@ components:
           format: uri
     SocialLink:
       type: object
+      required:
+        - type
+        - url
       properties:
         type:
           $ref: '#/components/schemas/SocialLinkType'
@@ -2464,6 +2758,12 @@ components:
         - QQ
     SortableGameVersion:
       type: object
+      required:
+        - gameVersionName
+        - gameVersionPadded
+        - gameVersion
+        - gameVersionReleaseDate
+        - gameVersionTypeId
       properties:
         gameVersionName:
           type: string

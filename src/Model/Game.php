@@ -300,6 +300,30 @@ class Game implements ModelInterface, ArrayAccess, JsonSerializable
     {
         $invalidProperties = [];
 
+        if ($this->container['id'] === null) {
+            $invalidProperties[] = "'id' can't be null";
+        }
+        if ($this->container['name'] === null) {
+            $invalidProperties[] = "'name' can't be null";
+        }
+        if ($this->container['slug'] === null) {
+            $invalidProperties[] = "'slug' can't be null";
+        }
+        if ($this->container['date_modified'] === null) {
+            $invalidProperties[] = "'date_modified' can't be null";
+        }
+        if ($this->container['assets'] === null) {
+            $invalidProperties[] = "'assets' can't be null";
+        }
+        if ($this->container['status'] === null) {
+            $invalidProperties[] = "'status' can't be null";
+        }
+        if ($this->container['api_status'] === null) {
+            $invalidProperties[] = "'api_status' can't be null";
+        }
+        if ($this->container['supported_features'] === null) {
+            $invalidProperties[] = "'supported_features' can't be null";
+        }
         return $invalidProperties;
     }
 
@@ -315,9 +339,9 @@ class Game implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets id
      *
-     * @return int|null
+     * @return int
      */
-    public function getId(): ?int
+    public function getId(): int
     {
         return $this->container['id'];
     }
@@ -325,11 +349,11 @@ class Game implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets id
      *
-     * @param int|null $id id
+     * @param int $id id
      *
      * @return $this
      */
-    public function setId(?int $id): static
+    public function setId(int $id): static
     {
         if (is_null($id)) {
             throw new InvalidArgumentException('non-nullable id cannot be null');
@@ -342,9 +366,9 @@ class Game implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets name
      *
-     * @return string|null
+     * @return string
      */
-    public function getName(): ?string
+    public function getName(): string
     {
         return $this->container['name'];
     }
@@ -352,11 +376,11 @@ class Game implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets name
      *
-     * @param string|null $name name
+     * @param string $name name
      *
      * @return $this
      */
-    public function setName(?string $name): static
+    public function setName(string $name): static
     {
         if (is_null($name)) {
             throw new InvalidArgumentException('non-nullable name cannot be null');
@@ -369,9 +393,9 @@ class Game implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets slug
      *
-     * @return string|null
+     * @return string
      */
-    public function getSlug(): ?string
+    public function getSlug(): string
     {
         return $this->container['slug'];
     }
@@ -379,11 +403,11 @@ class Game implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets slug
      *
-     * @param string|null $slug slug
+     * @param string $slug slug
      *
      * @return $this
      */
-    public function setSlug(?string $slug): static
+    public function setSlug(string $slug): static
     {
         if (is_null($slug)) {
             throw new InvalidArgumentException('non-nullable slug cannot be null');
@@ -396,9 +420,9 @@ class Game implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets date_modified
      *
-     * @return \DateTime|null
+     * @return \DateTime
      */
-    public function getDateModified(): ?\DateTime
+    public function getDateModified(): \DateTime
     {
         return $this->container['date_modified'];
     }
@@ -406,11 +430,11 @@ class Game implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets date_modified
      *
-     * @param \DateTime|null $date_modified date_modified
+     * @param \DateTime $date_modified date_modified
      *
      * @return $this
      */
-    public function setDateModified(?\DateTime $date_modified): static
+    public function setDateModified(\DateTime $date_modified): static
     {
         if (is_null($date_modified)) {
             throw new InvalidArgumentException('non-nullable date_modified cannot be null');
@@ -423,9 +447,9 @@ class Game implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets assets
      *
-     * @return \Aternos\CurseForgeApi\Model\GameAssets|null
+     * @return \Aternos\CurseForgeApi\Model\GameAssets
      */
-    public function getAssets(): ?\Aternos\CurseForgeApi\Model\GameAssets
+    public function getAssets(): \Aternos\CurseForgeApi\Model\GameAssets
     {
         return $this->container['assets'];
     }
@@ -433,11 +457,11 @@ class Game implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets assets
      *
-     * @param \Aternos\CurseForgeApi\Model\GameAssets|null $assets assets
+     * @param \Aternos\CurseForgeApi\Model\GameAssets $assets assets
      *
      * @return $this
      */
-    public function setAssets(?\Aternos\CurseForgeApi\Model\GameAssets $assets): static
+    public function setAssets(\Aternos\CurseForgeApi\Model\GameAssets $assets): static
     {
         if (is_null($assets)) {
             throw new InvalidArgumentException('non-nullable assets cannot be null');
@@ -450,9 +474,9 @@ class Game implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets status
      *
-     * @return \Aternos\CurseForgeApi\Model\CoreStatus|null
+     * @return \Aternos\CurseForgeApi\Model\CoreStatus
      */
-    public function getStatus(): ?\Aternos\CurseForgeApi\Model\CoreStatus
+    public function getStatus(): \Aternos\CurseForgeApi\Model\CoreStatus
     {
         return $this->container['status'];
     }
@@ -460,11 +484,11 @@ class Game implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets status
      *
-     * @param \Aternos\CurseForgeApi\Model\CoreStatus|null $status status
+     * @param \Aternos\CurseForgeApi\Model\CoreStatus $status status
      *
      * @return $this
      */
-    public function setStatus(?\Aternos\CurseForgeApi\Model\CoreStatus $status): static
+    public function setStatus(\Aternos\CurseForgeApi\Model\CoreStatus $status): static
     {
         if (is_null($status)) {
             throw new InvalidArgumentException('non-nullable status cannot be null');
@@ -477,9 +501,9 @@ class Game implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets api_status
      *
-     * @return \Aternos\CurseForgeApi\Model\CoreApiStatus|null
+     * @return \Aternos\CurseForgeApi\Model\CoreApiStatus
      */
-    public function getApiStatus(): ?\Aternos\CurseForgeApi\Model\CoreApiStatus
+    public function getApiStatus(): \Aternos\CurseForgeApi\Model\CoreApiStatus
     {
         return $this->container['api_status'];
     }
@@ -487,11 +511,11 @@ class Game implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets api_status
      *
-     * @param \Aternos\CurseForgeApi\Model\CoreApiStatus|null $api_status api_status
+     * @param \Aternos\CurseForgeApi\Model\CoreApiStatus $api_status api_status
      *
      * @return $this
      */
-    public function setApiStatus(?\Aternos\CurseForgeApi\Model\CoreApiStatus $api_status): static
+    public function setApiStatus(\Aternos\CurseForgeApi\Model\CoreApiStatus $api_status): static
     {
         if (is_null($api_status)) {
             throw new InvalidArgumentException('non-nullable api_status cannot be null');
@@ -504,9 +528,9 @@ class Game implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets supported_features
      *
-     * @return \Aternos\CurseForgeApi\Model\GameSupportedFeatures|null
+     * @return \Aternos\CurseForgeApi\Model\GameSupportedFeatures
      */
-    public function getSupportedFeatures(): ?\Aternos\CurseForgeApi\Model\GameSupportedFeatures
+    public function getSupportedFeatures(): \Aternos\CurseForgeApi\Model\GameSupportedFeatures
     {
         return $this->container['supported_features'];
     }
@@ -514,11 +538,11 @@ class Game implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets supported_features
      *
-     * @param \Aternos\CurseForgeApi\Model\GameSupportedFeatures|null $supported_features supported_features
+     * @param \Aternos\CurseForgeApi\Model\GameSupportedFeatures $supported_features supported_features
      *
      * @return $this
      */
-    public function setSupportedFeatures(?\Aternos\CurseForgeApi\Model\GameSupportedFeatures $supported_features): static
+    public function setSupportedFeatures(\Aternos\CurseForgeApi\Model\GameSupportedFeatures $supported_features): static
     {
         if (is_null($supported_features)) {
             throw new InvalidArgumentException('non-nullable supported_features cannot be null');

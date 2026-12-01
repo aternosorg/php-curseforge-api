@@ -251,6 +251,9 @@ class GetModFileResponse implements ModelInterface, ArrayAccess, JsonSerializabl
     {
         $invalidProperties = [];
 
+        if ($this->container['data'] === null) {
+            $invalidProperties[] = "'data' can't be null";
+        }
         return $invalidProperties;
     }
 
@@ -266,9 +269,9 @@ class GetModFileResponse implements ModelInterface, ArrayAccess, JsonSerializabl
     /**
      * Gets data
      *
-     * @return \Aternos\CurseForgeApi\Model\File|null
+     * @return \Aternos\CurseForgeApi\Model\File
      */
-    public function getData(): ?\Aternos\CurseForgeApi\Model\File
+    public function getData(): \Aternos\CurseForgeApi\Model\File
     {
         return $this->container['data'];
     }
@@ -276,11 +279,11 @@ class GetModFileResponse implements ModelInterface, ArrayAccess, JsonSerializabl
     /**
      * Sets data
      *
-     * @param \Aternos\CurseForgeApi\Model\File|null $data data
+     * @param \Aternos\CurseForgeApi\Model\File $data data
      *
      * @return $this
      */
-    public function setData(?\Aternos\CurseForgeApi\Model\File $data): static
+    public function setData(\Aternos\CurseForgeApi\Model\File $data): static
     {
         if (is_null($data)) {
             throw new InvalidArgumentException('non-nullable data cannot be null');

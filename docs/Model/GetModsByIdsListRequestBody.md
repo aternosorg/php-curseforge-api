@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**mod_ids** | **int[]** |  | [optional]
+**mod_ids** | **int[]** |  |
 **dev_mod_ids** | **int[]** |  | [optional]
 **filter_pc_only** | **bool** |  | [optional]
 

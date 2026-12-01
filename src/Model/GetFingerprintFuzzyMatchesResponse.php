@@ -251,6 +251,9 @@ class GetFingerprintFuzzyMatchesResponse implements ModelInterface, ArrayAccess,
     {
         $invalidProperties = [];
 
+        if ($this->container['data'] === null) {
+            $invalidProperties[] = "'data' can't be null";
+        }
         return $invalidProperties;
     }
 
@@ -266,9 +269,9 @@ class GetFingerprintFuzzyMatchesResponse implements ModelInterface, ArrayAccess,
     /**
      * Gets data
      *
-     * @return \Aternos\CurseForgeApi\Model\FingerprintFuzzyMatchResult|null
+     * @return \Aternos\CurseForgeApi\Model\FingerprintFuzzyMatchResult
      */
-    public function getData(): ?\Aternos\CurseForgeApi\Model\FingerprintFuzzyMatchResult
+    public function getData(): \Aternos\CurseForgeApi\Model\FingerprintFuzzyMatchResult
     {
         return $this->container['data'];
     }
@@ -276,11 +279,11 @@ class GetFingerprintFuzzyMatchesResponse implements ModelInterface, ArrayAccess,
     /**
      * Sets data
      *
-     * @param \Aternos\CurseForgeApi\Model\FingerprintFuzzyMatchResult|null $data data
+     * @param \Aternos\CurseForgeApi\Model\FingerprintFuzzyMatchResult $data data
      *
      * @return $this
      */
-    public function setData(?\Aternos\CurseForgeApi\Model\FingerprintFuzzyMatchResult $data): static
+    public function setData(\Aternos\CurseForgeApi\Model\FingerprintFuzzyMatchResult $data): static
     {
         if (is_null($data)) {
             throw new InvalidArgumentException('non-nullable data cannot be null');

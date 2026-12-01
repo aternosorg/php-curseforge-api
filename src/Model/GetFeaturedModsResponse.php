@@ -251,6 +251,9 @@ class GetFeaturedModsResponse implements ModelInterface, ArrayAccess, JsonSerial
     {
         $invalidProperties = [];
 
+        if ($this->container['data'] === null) {
+            $invalidProperties[] = "'data' can't be null";
+        }
         return $invalidProperties;
     }
 
@@ -266,9 +269,9 @@ class GetFeaturedModsResponse implements ModelInterface, ArrayAccess, JsonSerial
     /**
      * Gets data
      *
-     * @return \Aternos\CurseForgeApi\Model\FeaturedModsResponse|null
+     * @return \Aternos\CurseForgeApi\Model\FeaturedModsResponse
      */
-    public function getData(): ?\Aternos\CurseForgeApi\Model\FeaturedModsResponse
+    public function getData(): \Aternos\CurseForgeApi\Model\FeaturedModsResponse
     {
         return $this->container['data'];
     }
@@ -276,11 +279,11 @@ class GetFeaturedModsResponse implements ModelInterface, ArrayAccess, JsonSerial
     /**
      * Sets data
      *
-     * @param \Aternos\CurseForgeApi\Model\FeaturedModsResponse|null $data data
+     * @param \Aternos\CurseForgeApi\Model\FeaturedModsResponse $data data
      *
      * @return $this
      */
-    public function setData(?\Aternos\CurseForgeApi\Model\FeaturedModsResponse $data): static
+    public function setData(\Aternos\CurseForgeApi\Model\FeaturedModsResponse $data): static
     {
         if (is_null($data)) {
             throw new InvalidArgumentException('non-nullable data cannot be null');

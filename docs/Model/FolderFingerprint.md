@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**foldername** | **string** |  | [optional]
-**fingerprints** | **int[]** |  | [optional]
+**foldername** | **string** |  |
+**fingerprints** | **int[]** |  |
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

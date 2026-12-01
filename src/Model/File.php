@@ -433,6 +433,66 @@ class File implements ModelInterface, ArrayAccess, JsonSerializable
     {
         $invalidProperties = [];
 
+        if ($this->container['id'] === null) {
+            $invalidProperties[] = "'id' can't be null";
+        }
+        if ($this->container['game_id'] === null) {
+            $invalidProperties[] = "'game_id' can't be null";
+        }
+        if ($this->container['mod_id'] === null) {
+            $invalidProperties[] = "'mod_id' can't be null";
+        }
+        if ($this->container['is_available'] === null) {
+            $invalidProperties[] = "'is_available' can't be null";
+        }
+        if ($this->container['display_name'] === null) {
+            $invalidProperties[] = "'display_name' can't be null";
+        }
+        if ($this->container['file_name'] === null) {
+            $invalidProperties[] = "'file_name' can't be null";
+        }
+        if ($this->container['release_type'] === null) {
+            $invalidProperties[] = "'release_type' can't be null";
+        }
+        if ($this->container['file_status'] === null) {
+            $invalidProperties[] = "'file_status' can't be null";
+        }
+        if ($this->container['hashes'] === null) {
+            $invalidProperties[] = "'hashes' can't be null";
+        }
+        if ($this->container['file_date'] === null) {
+            $invalidProperties[] = "'file_date' can't be null";
+        }
+        if ($this->container['file_length'] === null) {
+            $invalidProperties[] = "'file_length' can't be null";
+        }
+        if ($this->container['download_count'] === null) {
+            $invalidProperties[] = "'download_count' can't be null";
+        }
+        if ($this->container['download_url'] === null && !$this->isNullableSetToNull('download_url')) {
+            $invalidProperties[] = "'download_url' is required";
+        }
+        if ($this->container['game_versions'] === null) {
+            $invalidProperties[] = "'game_versions' can't be null";
+        }
+        if ($this->container['sortable_game_versions'] === null) {
+            $invalidProperties[] = "'sortable_game_versions' can't be null";
+        }
+        if ($this->container['dependencies'] === null) {
+            $invalidProperties[] = "'dependencies' can't be null";
+        }
+        if ($this->container['alternate_file_id'] === null && !$this->isNullableSetToNull('alternate_file_id')) {
+            $invalidProperties[] = "'alternate_file_id' is required";
+        }
+        if ($this->container['is_server_pack'] === null && !$this->isNullableSetToNull('is_server_pack')) {
+            $invalidProperties[] = "'is_server_pack' is required";
+        }
+        if ($this->container['file_fingerprint'] === null) {
+            $invalidProperties[] = "'file_fingerprint' can't be null";
+        }
+        if ($this->container['modules'] === null) {
+            $invalidProperties[] = "'modules' can't be null";
+        }
         return $invalidProperties;
     }
 
@@ -448,9 +508,9 @@ class File implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets id
      *
-     * @return int|null
+     * @return int
      */
-    public function getId(): ?int
+    public function getId(): int
     {
         return $this->container['id'];
     }
@@ -458,11 +518,11 @@ class File implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets id
      *
-     * @param int|null $id The file id
+     * @param int $id The file id
      *
      * @return $this
      */
-    public function setId(?int $id): static
+    public function setId(int $id): static
     {
         if (is_null($id)) {
             throw new InvalidArgumentException('non-nullable id cannot be null');
@@ -475,9 +535,9 @@ class File implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets game_id
      *
-     * @return int|null
+     * @return int
      */
-    public function getGameId(): ?int
+    public function getGameId(): int
     {
         return $this->container['game_id'];
     }
@@ -485,11 +545,11 @@ class File implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets game_id
      *
-     * @param int|null $game_id The game id related to the mod that this file belongs to
+     * @param int $game_id The game id related to the mod that this file belongs to
      *
      * @return $this
      */
-    public function setGameId(?int $game_id): static
+    public function setGameId(int $game_id): static
     {
         if (is_null($game_id)) {
             throw new InvalidArgumentException('non-nullable game_id cannot be null');
@@ -502,9 +562,9 @@ class File implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets mod_id
      *
-     * @return int|null
+     * @return int
      */
-    public function getModId(): ?int
+    public function getModId(): int
     {
         return $this->container['mod_id'];
     }
@@ -512,11 +572,11 @@ class File implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets mod_id
      *
-     * @param int|null $mod_id The mod id
+     * @param int $mod_id The mod id
      *
      * @return $this
      */
-    public function setModId(?int $mod_id): static
+    public function setModId(int $mod_id): static
     {
         if (is_null($mod_id)) {
             throw new InvalidArgumentException('non-nullable mod_id cannot be null');
@@ -529,9 +589,9 @@ class File implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets is_available
      *
-     * @return bool|null
+     * @return bool
      */
-    public function getIsAvailable(): ?bool
+    public function getIsAvailable(): bool
     {
         return $this->container['is_available'];
     }
@@ -539,11 +599,11 @@ class File implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets is_available
      *
-     * @param bool|null $is_available Whether the file is available to download
+     * @param bool $is_available Whether the file is available to download
      *
      * @return $this
      */
-    public function setIsAvailable(?bool $is_available): static
+    public function setIsAvailable(bool $is_available): static
     {
         if (is_null($is_available)) {
             throw new InvalidArgumentException('non-nullable is_available cannot be null');
@@ -556,9 +616,9 @@ class File implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets display_name
      *
-     * @return string|null
+     * @return string
      */
-    public function getDisplayName(): ?string
+    public function getDisplayName(): string
     {
         return $this->container['display_name'];
     }
@@ -566,11 +626,11 @@ class File implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets display_name
      *
-     * @param string|null $display_name Display name of the file
+     * @param string $display_name Display name of the file
      *
      * @return $this
      */
-    public function setDisplayName(?string $display_name): static
+    public function setDisplayName(string $display_name): static
     {
         if (is_null($display_name)) {
             throw new InvalidArgumentException('non-nullable display_name cannot be null');
@@ -583,9 +643,9 @@ class File implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets file_name
      *
-     * @return string|null
+     * @return string
      */
-    public function getFileName(): ?string
+    public function getFileName(): string
     {
         return $this->container['file_name'];
     }
@@ -593,11 +653,11 @@ class File implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets file_name
      *
-     * @param string|null $file_name Exact file name
+     * @param string $file_name Exact file name
      *
      * @return $this
      */
-    public function setFileName(?string $file_name): static
+    public function setFileName(string $file_name): static
     {
         if (is_null($file_name)) {
             throw new InvalidArgumentException('non-nullable file_name cannot be null');
@@ -610,9 +670,9 @@ class File implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets release_type
      *
-     * @return \Aternos\CurseForgeApi\Model\FileReleaseType|null
+     * @return \Aternos\CurseForgeApi\Model\FileReleaseType
      */
-    public function getReleaseType(): ?\Aternos\CurseForgeApi\Model\FileReleaseType
+    public function getReleaseType(): \Aternos\CurseForgeApi\Model\FileReleaseType
     {
         return $this->container['release_type'];
     }
@@ -620,11 +680,11 @@ class File implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets release_type
      *
-     * @param \Aternos\CurseForgeApi\Model\FileReleaseType|null $release_type release_type
+     * @param \Aternos\CurseForgeApi\Model\FileReleaseType $release_type release_type
      *
      * @return $this
      */
-    public function setReleaseType(?\Aternos\CurseForgeApi\Model\FileReleaseType $release_type): static
+    public function setReleaseType(\Aternos\CurseForgeApi\Model\FileReleaseType $release_type): static
     {
         if (is_null($release_type)) {
             throw new InvalidArgumentException('non-nullable release_type cannot be null');
@@ -637,9 +697,9 @@ class File implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets file_status
      *
-     * @return \Aternos\CurseForgeApi\Model\FileStatus|null
+     * @return \Aternos\CurseForgeApi\Model\FileStatus
      */
-    public function getFileStatus(): ?\Aternos\CurseForgeApi\Model\FileStatus
+    public function getFileStatus(): \Aternos\CurseForgeApi\Model\FileStatus
     {
         return $this->container['file_status'];
     }
@@ -647,11 +707,11 @@ class File implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets file_status
      *
-     * @param \Aternos\CurseForgeApi\Model\FileStatus|null $file_status file_status
+     * @param \Aternos\CurseForgeApi\Model\FileStatus $file_status file_status
      *
      * @return $this
      */
-    public function setFileStatus(?\Aternos\CurseForgeApi\Model\FileStatus $file_status): static
+    public function setFileStatus(\Aternos\CurseForgeApi\Model\FileStatus $file_status): static
     {
         if (is_null($file_status)) {
             throw new InvalidArgumentException('non-nullable file_status cannot be null');
@@ -664,9 +724,9 @@ class File implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets hashes
      *
-     * @return \Aternos\CurseForgeApi\Model\FileHash[]|null
+     * @return \Aternos\CurseForgeApi\Model\FileHash[]
      */
-    public function getHashes(): ?array
+    public function getHashes(): array
     {
         return $this->container['hashes'];
     }
@@ -674,11 +734,11 @@ class File implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets hashes
      *
-     * @param \Aternos\CurseForgeApi\Model\FileHash[]|null $hashes The file hash (i.e. md5 or sha1)
+     * @param \Aternos\CurseForgeApi\Model\FileHash[] $hashes The file hash (i.e. md5 or sha1)
      *
      * @return $this
      */
-    public function setHashes(?array $hashes): static
+    public function setHashes(array $hashes): static
     {
         if (is_null($hashes)) {
             throw new InvalidArgumentException('non-nullable hashes cannot be null');
@@ -691,9 +751,9 @@ class File implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets file_date
      *
-     * @return \DateTime|null
+     * @return \DateTime
      */
-    public function getFileDate(): ?\DateTime
+    public function getFileDate(): \DateTime
     {
         return $this->container['file_date'];
     }
@@ -701,11 +761,11 @@ class File implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets file_date
      *
-     * @param \DateTime|null $file_date The file timestamp
+     * @param \DateTime $file_date The file timestamp
      *
      * @return $this
      */
-    public function setFileDate(?\DateTime $file_date): static
+    public function setFileDate(\DateTime $file_date): static
     {
         if (is_null($file_date)) {
             throw new InvalidArgumentException('non-nullable file_date cannot be null');
@@ -718,9 +778,9 @@ class File implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets file_length
      *
-     * @return int|null
+     * @return int
      */
-    public function getFileLength(): ?int
+    public function getFileLength(): int
     {
         return $this->container['file_length'];
     }
@@ -728,11 +788,11 @@ class File implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets file_length
      *
-     * @param int|null $file_length The file length in bytes
+     * @param int $file_length The file length in bytes
      *
      * @return $this
      */
-    public function setFileLength(?int $file_length): static
+    public function setFileLength(int $file_length): static
     {
         if (is_null($file_length)) {
             throw new InvalidArgumentException('non-nullable file_length cannot be null');
@@ -779,9 +839,9 @@ class File implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets download_count
      *
-     * @return int|null
+     * @return int
      */
-    public function getDownloadCount(): ?int
+    public function getDownloadCount(): int
     {
         return $this->container['download_count'];
     }
@@ -789,11 +849,11 @@ class File implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets download_count
      *
-     * @param int|null $download_count The number of downloads for the file
+     * @param int $download_count The number of downloads for the file
      *
      * @return $this
      */
-    public function setDownloadCount(?int $download_count): static
+    public function setDownloadCount(int $download_count): static
     {
         if (is_null($download_count)) {
             throw new InvalidArgumentException('non-nullable download_count cannot be null');
@@ -840,9 +900,9 @@ class File implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets game_versions
      *
-     * @return string[]|null
+     * @return string[]
      */
-    public function getGameVersions(): ?array
+    public function getGameVersions(): array
     {
         return $this->container['game_versions'];
     }
@@ -850,11 +910,11 @@ class File implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets game_versions
      *
-     * @param string[]|null $game_versions List of game versions this file is relevant for
+     * @param string[] $game_versions List of game versions this file is relevant for
      *
      * @return $this
      */
-    public function setGameVersions(?array $game_versions): static
+    public function setGameVersions(array $game_versions): static
     {
         if (is_null($game_versions)) {
             throw new InvalidArgumentException('non-nullable game_versions cannot be null');
@@ -867,9 +927,9 @@ class File implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets sortable_game_versions
      *
-     * @return \Aternos\CurseForgeApi\Model\SortableGameVersion[]|null
+     * @return \Aternos\CurseForgeApi\Model\SortableGameVersion[]
      */
-    public function getSortableGameVersions(): ?array
+    public function getSortableGameVersions(): array
     {
         return $this->container['sortable_game_versions'];
     }
@@ -877,11 +937,11 @@ class File implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets sortable_game_versions
      *
-     * @param \Aternos\CurseForgeApi\Model\SortableGameVersion[]|null $sortable_game_versions Metadata used for sorting by game versions
+     * @param \Aternos\CurseForgeApi\Model\SortableGameVersion[] $sortable_game_versions Metadata used for sorting by game versions
      *
      * @return $this
      */
-    public function setSortableGameVersions(?array $sortable_game_versions): static
+    public function setSortableGameVersions(array $sortable_game_versions): static
     {
         if (is_null($sortable_game_versions)) {
             throw new InvalidArgumentException('non-nullable sortable_game_versions cannot be null');
@@ -894,9 +954,9 @@ class File implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets dependencies
      *
-     * @return \Aternos\CurseForgeApi\Model\FileDependency[]|null
+     * @return \Aternos\CurseForgeApi\Model\FileDependency[]
      */
-    public function getDependencies(): ?array
+    public function getDependencies(): array
     {
         return $this->container['dependencies'];
     }
@@ -904,11 +964,11 @@ class File implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets dependencies
      *
-     * @param \Aternos\CurseForgeApi\Model\FileDependency[]|null $dependencies List of dependencies files
+     * @param \Aternos\CurseForgeApi\Model\FileDependency[] $dependencies List of dependencies files
      *
      * @return $this
      */
-    public function setDependencies(?array $dependencies): static
+    public function setDependencies(array $dependencies): static
     {
         if (is_null($dependencies)) {
             throw new InvalidArgumentException('non-nullable dependencies cannot be null');
@@ -1159,9 +1219,9 @@ class File implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets file_fingerprint
      *
-     * @return int|null
+     * @return int
      */
-    public function getFileFingerprint(): ?int
+    public function getFileFingerprint(): int
     {
         return $this->container['file_fingerprint'];
     }
@@ -1169,11 +1229,11 @@ class File implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets file_fingerprint
      *
-     * @param int|null $file_fingerprint file_fingerprint
+     * @param int $file_fingerprint file_fingerprint
      *
      * @return $this
      */
-    public function setFileFingerprint(?int $file_fingerprint): static
+    public function setFileFingerprint(int $file_fingerprint): static
     {
         if (is_null($file_fingerprint)) {
             throw new InvalidArgumentException('non-nullable file_fingerprint cannot be null');
@@ -1186,9 +1246,9 @@ class File implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets modules
      *
-     * @return \Aternos\CurseForgeApi\Model\FileModule[]|null
+     * @return \Aternos\CurseForgeApi\Model\FileModule[]
      */
-    public function getModules(): ?array
+    public function getModules(): array
     {
         return $this->container['modules'];
     }
@@ -1196,11 +1256,11 @@ class File implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets modules
      *
-     * @param \Aternos\CurseForgeApi\Model\FileModule[]|null $modules modules
+     * @param \Aternos\CurseForgeApi\Model\FileModule[] $modules modules
      *
      * @return $this
      */
-    public function setModules(?array $modules): static
+    public function setModules(array $modules): static
     {
         if (is_null($modules)) {
             throw new InvalidArgumentException('non-nullable modules cannot be null');

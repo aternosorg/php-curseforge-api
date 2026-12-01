@@ -265,6 +265,15 @@ class FingerprintMatch implements ModelInterface, ArrayAccess, JsonSerializable
     {
         $invalidProperties = [];
 
+        if ($this->container['id'] === null) {
+            $invalidProperties[] = "'id' can't be null";
+        }
+        if ($this->container['file'] === null) {
+            $invalidProperties[] = "'file' can't be null";
+        }
+        if ($this->container['latest_files'] === null) {
+            $invalidProperties[] = "'latest_files' can't be null";
+        }
         return $invalidProperties;
     }
 
@@ -280,9 +289,9 @@ class FingerprintMatch implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets id
      *
-     * @return int|null
+     * @return int
      */
-    public function getId(): ?int
+    public function getId(): int
     {
         return $this->container['id'];
     }
@@ -290,11 +299,11 @@ class FingerprintMatch implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets id
      *
-     * @param int|null $id id
+     * @param int $id id
      *
      * @return $this
      */
-    public function setId(?int $id): static
+    public function setId(int $id): static
     {
         if (is_null($id)) {
             throw new InvalidArgumentException('non-nullable id cannot be null');
@@ -307,9 +316,9 @@ class FingerprintMatch implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets file
      *
-     * @return \Aternos\CurseForgeApi\Model\File|null
+     * @return \Aternos\CurseForgeApi\Model\File
      */
-    public function getFile(): ?\Aternos\CurseForgeApi\Model\File
+    public function getFile(): \Aternos\CurseForgeApi\Model\File
     {
         return $this->container['file'];
     }
@@ -317,11 +326,11 @@ class FingerprintMatch implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets file
      *
-     * @param \Aternos\CurseForgeApi\Model\File|null $file file
+     * @param \Aternos\CurseForgeApi\Model\File $file file
      *
      * @return $this
      */
-    public function setFile(?\Aternos\CurseForgeApi\Model\File $file): static
+    public function setFile(\Aternos\CurseForgeApi\Model\File $file): static
     {
         if (is_null($file)) {
             throw new InvalidArgumentException('non-nullable file cannot be null');
@@ -334,9 +343,9 @@ class FingerprintMatch implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets latest_files
      *
-     * @return \Aternos\CurseForgeApi\Model\File[]|null
+     * @return \Aternos\CurseForgeApi\Model\File[]
      */
-    public function getLatestFiles(): ?array
+    public function getLatestFiles(): array
     {
         return $this->container['latest_files'];
     }
@@ -344,11 +353,11 @@ class FingerprintMatch implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets latest_files
      *
-     * @param \Aternos\CurseForgeApi\Model\File[]|null $latest_files latest_files
+     * @param \Aternos\CurseForgeApi\Model\File[] $latest_files latest_files
      *
      * @return $this
      */
-    public function setLatestFiles(?array $latest_files): static
+    public function setLatestFiles(array $latest_files): static
     {
         if (is_null($latest_files)) {
             throw new InvalidArgumentException('non-nullable latest_files cannot be null');

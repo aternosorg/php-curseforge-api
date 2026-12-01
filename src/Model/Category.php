@@ -101,7 +101,7 @@ class Category implements ModelInterface, ArrayAccess, JsonSerializable
         'name' => false,
         'slug' => false,
         'url' => false,
-        'icon_url' => false,
+        'icon_url' => true,
         'date_modified' => false,
         'is_class' => true,
         'class_id' => true,
@@ -321,6 +321,27 @@ class Category implements ModelInterface, ArrayAccess, JsonSerializable
     {
         $invalidProperties = [];
 
+        if ($this->container['id'] === null) {
+            $invalidProperties[] = "'id' can't be null";
+        }
+        if ($this->container['game_id'] === null) {
+            $invalidProperties[] = "'game_id' can't be null";
+        }
+        if ($this->container['name'] === null) {
+            $invalidProperties[] = "'name' can't be null";
+        }
+        if ($this->container['slug'] === null) {
+            $invalidProperties[] = "'slug' can't be null";
+        }
+        if ($this->container['url'] === null) {
+            $invalidProperties[] = "'url' can't be null";
+        }
+        if ($this->container['icon_url'] === null && !$this->isNullableSetToNull('icon_url')) {
+            $invalidProperties[] = "'icon_url' is required";
+        }
+        if ($this->container['date_modified'] === null) {
+            $invalidProperties[] = "'date_modified' can't be null";
+        }
         return $invalidProperties;
     }
 
@@ -336,9 +357,9 @@ class Category implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets id
      *
-     * @return int|null
+     * @return int
      */
-    public function getId(): ?int
+    public function getId(): int
     {
         return $this->container['id'];
     }
@@ -346,11 +367,11 @@ class Category implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets id
      *
-     * @param int|null $id The category id
+     * @param int $id The category id
      *
      * @return $this
      */
-    public function setId(?int $id): static
+    public function setId(int $id): static
     {
         if (is_null($id)) {
             throw new InvalidArgumentException('non-nullable id cannot be null');
@@ -363,9 +384,9 @@ class Category implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets game_id
      *
-     * @return int|null
+     * @return int
      */
-    public function getGameId(): ?int
+    public function getGameId(): int
     {
         return $this->container['game_id'];
     }
@@ -373,11 +394,11 @@ class Category implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets game_id
      *
-     * @param int|null $game_id The game id related to the category
+     * @param int $game_id The game id related to the category
      *
      * @return $this
      */
-    public function setGameId(?int $game_id): static
+    public function setGameId(int $game_id): static
     {
         if (is_null($game_id)) {
             throw new InvalidArgumentException('non-nullable game_id cannot be null');
@@ -390,9 +411,9 @@ class Category implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets name
      *
-     * @return string|null
+     * @return string
      */
-    public function getName(): ?string
+    public function getName(): string
     {
         return $this->container['name'];
     }
@@ -400,11 +421,11 @@ class Category implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets name
      *
-     * @param string|null $name Category name
+     * @param string $name Category name
      *
      * @return $this
      */
-    public function setName(?string $name): static
+    public function setName(string $name): static
     {
         if (is_null($name)) {
             throw new InvalidArgumentException('non-nullable name cannot be null');
@@ -417,9 +438,9 @@ class Category implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets slug
      *
-     * @return string|null
+     * @return string
      */
-    public function getSlug(): ?string
+    public function getSlug(): string
     {
         return $this->container['slug'];
     }
@@ -427,11 +448,11 @@ class Category implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets slug
      *
-     * @param string|null $slug The category slug as it appear in the URL
+     * @param string $slug The category slug as it appear in the URL
      *
      * @return $this
      */
-    public function setSlug(?string $slug): static
+    public function setSlug(string $slug): static
     {
         if (is_null($slug)) {
             throw new InvalidArgumentException('non-nullable slug cannot be null');
@@ -444,9 +465,9 @@ class Category implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets url
      *
-     * @return string|null
+     * @return string
      */
-    public function getUrl(): ?string
+    public function getUrl(): string
     {
         return $this->container['url'];
     }
@@ -454,11 +475,11 @@ class Category implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets url
      *
-     * @param string|null $url The category URL
+     * @param string $url The category URL
      *
      * @return $this
      */
-    public function setUrl(?string $url): static
+    public function setUrl(string $url): static
     {
         if (is_null($url)) {
             throw new InvalidArgumentException('non-nullable url cannot be null');
@@ -488,7 +509,14 @@ class Category implements ModelInterface, ArrayAccess, JsonSerializable
     public function setIconUrl(?string $icon_url): static
     {
         if (is_null($icon_url)) {
-            throw new InvalidArgumentException('non-nullable icon_url cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'icon_url');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('icon_url', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
         $this->container['icon_url'] = $icon_url;
 
@@ -498,9 +526,9 @@ class Category implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets date_modified
      *
-     * @return \DateTime|null
+     * @return \DateTime
      */
-    public function getDateModified(): ?\DateTime
+    public function getDateModified(): \DateTime
     {
         return $this->container['date_modified'];
     }
@@ -508,11 +536,11 @@ class Category implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets date_modified
      *
-     * @param \DateTime|null $date_modified Last modified date of the category
+     * @param \DateTime $date_modified Last modified date of the category
      *
      * @return $this
      */
-    public function setDateModified(?\DateTime $date_modified): static
+    public function setDateModified(\DateTime $date_modified): static
     {
         if (is_null($date_modified)) {
             throw new InvalidArgumentException('non-nullable date_modified cannot be null');

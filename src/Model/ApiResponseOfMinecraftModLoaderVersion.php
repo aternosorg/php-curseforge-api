@@ -251,6 +251,9 @@ class ApiResponseOfMinecraftModLoaderVersion implements ModelInterface, ArrayAcc
     {
         $invalidProperties = [];
 
+        if ($this->container['data'] === null) {
+            $invalidProperties[] = "'data' can't be null";
+        }
         return $invalidProperties;
     }
 
@@ -266,9 +269,9 @@ class ApiResponseOfMinecraftModLoaderVersion implements ModelInterface, ArrayAcc
     /**
      * Gets data
      *
-     * @return \Aternos\CurseForgeApi\Model\MinecraftModLoaderVersion|null
+     * @return \Aternos\CurseForgeApi\Model\MinecraftModLoaderVersion
      */
-    public function getData(): ?\Aternos\CurseForgeApi\Model\MinecraftModLoaderVersion
+    public function getData(): \Aternos\CurseForgeApi\Model\MinecraftModLoaderVersion
     {
         return $this->container['data'];
     }
@@ -276,11 +279,11 @@ class ApiResponseOfMinecraftModLoaderVersion implements ModelInterface, ArrayAcc
     /**
      * Sets data
      *
-     * @param \Aternos\CurseForgeApi\Model\MinecraftModLoaderVersion|null $data data
+     * @param \Aternos\CurseForgeApi\Model\MinecraftModLoaderVersion $data data
      *
      * @return $this
      */
-    public function setData(?\Aternos\CurseForgeApi\Model\MinecraftModLoaderVersion $data): static
+    public function setData(\Aternos\CurseForgeApi\Model\MinecraftModLoaderVersion $data): static
     {
         if (is_null($data)) {
             throw new InvalidArgumentException('non-nullable data cannot be null');

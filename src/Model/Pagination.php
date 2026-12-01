@@ -273,6 +273,18 @@ class Pagination implements ModelInterface, ArrayAccess, JsonSerializable
     {
         $invalidProperties = [];
 
+        if ($this->container['index'] === null) {
+            $invalidProperties[] = "'index' can't be null";
+        }
+        if ($this->container['page_size'] === null) {
+            $invalidProperties[] = "'page_size' can't be null";
+        }
+        if ($this->container['result_count'] === null) {
+            $invalidProperties[] = "'result_count' can't be null";
+        }
+        if ($this->container['total_count'] === null) {
+            $invalidProperties[] = "'total_count' can't be null";
+        }
         return $invalidProperties;
     }
 
@@ -288,9 +300,9 @@ class Pagination implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets index
      *
-     * @return int|null
+     * @return int
      */
-    public function getIndex(): ?int
+    public function getIndex(): int
     {
         return $this->container['index'];
     }
@@ -298,11 +310,11 @@ class Pagination implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets index
      *
-     * @param int|null $index A zero based index of the first item that is included in the response
+     * @param int $index A zero based index of the first item that is included in the response
      *
      * @return $this
      */
-    public function setIndex(?int $index): static
+    public function setIndex(int $index): static
     {
         if (is_null($index)) {
             throw new InvalidArgumentException('non-nullable index cannot be null');
@@ -315,9 +327,9 @@ class Pagination implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets page_size
      *
-     * @return int|null
+     * @return int
      */
-    public function getPageSize(): ?int
+    public function getPageSize(): int
     {
         return $this->container['page_size'];
     }
@@ -325,11 +337,11 @@ class Pagination implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets page_size
      *
-     * @param int|null $page_size The requested number of items to be included in the response
+     * @param int $page_size The requested number of items to be included in the response
      *
      * @return $this
      */
-    public function setPageSize(?int $page_size): static
+    public function setPageSize(int $page_size): static
     {
         if (is_null($page_size)) {
             throw new InvalidArgumentException('non-nullable page_size cannot be null');
@@ -342,9 +354,9 @@ class Pagination implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets result_count
      *
-     * @return int|null
+     * @return int
      */
-    public function getResultCount(): ?int
+    public function getResultCount(): int
     {
         return $this->container['result_count'];
     }
@@ -352,11 +364,11 @@ class Pagination implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets result_count
      *
-     * @param int|null $result_count The actual number of items that were included in the response
+     * @param int $result_count The actual number of items that were included in the response
      *
      * @return $this
      */
-    public function setResultCount(?int $result_count): static
+    public function setResultCount(int $result_count): static
     {
         if (is_null($result_count)) {
             throw new InvalidArgumentException('non-nullable result_count cannot be null');
@@ -369,9 +381,9 @@ class Pagination implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets total_count
      *
-     * @return int|null
+     * @return int
      */
-    public function getTotalCount(): ?int
+    public function getTotalCount(): int
     {
         return $this->container['total_count'];
     }
@@ -379,11 +391,11 @@ class Pagination implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets total_count
      *
-     * @param int|null $total_count The total number of items available by the request
+     * @param int $total_count The total number of items available by the request
      *
      * @return $this
      */
-    public function setTotalCount(?int $total_count): static
+    public function setTotalCount(int $total_count): static
     {
         if (is_null($total_count)) {
             throw new InvalidArgumentException('non-nullable total_count cannot be null');

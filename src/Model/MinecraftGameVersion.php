@@ -314,6 +314,36 @@ class MinecraftGameVersion implements ModelInterface, ArrayAccess, JsonSerializa
     {
         $invalidProperties = [];
 
+        if ($this->container['id'] === null) {
+            $invalidProperties[] = "'id' can't be null";
+        }
+        if ($this->container['game_version_id'] === null) {
+            $invalidProperties[] = "'game_version_id' can't be null";
+        }
+        if ($this->container['version_string'] === null) {
+            $invalidProperties[] = "'version_string' can't be null";
+        }
+        if ($this->container['jar_download_url'] === null) {
+            $invalidProperties[] = "'jar_download_url' can't be null";
+        }
+        if ($this->container['json_download_url'] === null) {
+            $invalidProperties[] = "'json_download_url' can't be null";
+        }
+        if ($this->container['approved'] === null) {
+            $invalidProperties[] = "'approved' can't be null";
+        }
+        if ($this->container['date_modified'] === null) {
+            $invalidProperties[] = "'date_modified' can't be null";
+        }
+        if ($this->container['game_version_type_id'] === null) {
+            $invalidProperties[] = "'game_version_type_id' can't be null";
+        }
+        if ($this->container['game_version_status'] === null) {
+            $invalidProperties[] = "'game_version_status' can't be null";
+        }
+        if ($this->container['game_version_type_status'] === null) {
+            $invalidProperties[] = "'game_version_type_status' can't be null";
+        }
         return $invalidProperties;
     }
 
@@ -329,9 +359,9 @@ class MinecraftGameVersion implements ModelInterface, ArrayAccess, JsonSerializa
     /**
      * Gets id
      *
-     * @return int|null
+     * @return int
      */
-    public function getId(): ?int
+    public function getId(): int
     {
         return $this->container['id'];
     }
@@ -339,11 +369,11 @@ class MinecraftGameVersion implements ModelInterface, ArrayAccess, JsonSerializa
     /**
      * Sets id
      *
-     * @param int|null $id id
+     * @param int $id id
      *
      * @return $this
      */
-    public function setId(?int $id): static
+    public function setId(int $id): static
     {
         if (is_null($id)) {
             throw new InvalidArgumentException('non-nullable id cannot be null');
@@ -356,9 +386,9 @@ class MinecraftGameVersion implements ModelInterface, ArrayAccess, JsonSerializa
     /**
      * Gets game_version_id
      *
-     * @return int|null
+     * @return int
      */
-    public function getGameVersionId(): ?int
+    public function getGameVersionId(): int
     {
         return $this->container['game_version_id'];
     }
@@ -366,11 +396,11 @@ class MinecraftGameVersion implements ModelInterface, ArrayAccess, JsonSerializa
     /**
      * Sets game_version_id
      *
-     * @param int|null $game_version_id game_version_id
+     * @param int $game_version_id game_version_id
      *
      * @return $this
      */
-    public function setGameVersionId(?int $game_version_id): static
+    public function setGameVersionId(int $game_version_id): static
     {
         if (is_null($game_version_id)) {
             throw new InvalidArgumentException('non-nullable game_version_id cannot be null');
@@ -383,9 +413,9 @@ class MinecraftGameVersion implements ModelInterface, ArrayAccess, JsonSerializa
     /**
      * Gets version_string
      *
-     * @return string|null
+     * @return string
      */
-    public function getVersionString(): ?string
+    public function getVersionString(): string
     {
         return $this->container['version_string'];
     }
@@ -393,11 +423,11 @@ class MinecraftGameVersion implements ModelInterface, ArrayAccess, JsonSerializa
     /**
      * Sets version_string
      *
-     * @param string|null $version_string version_string
+     * @param string $version_string version_string
      *
      * @return $this
      */
-    public function setVersionString(?string $version_string): static
+    public function setVersionString(string $version_string): static
     {
         if (is_null($version_string)) {
             throw new InvalidArgumentException('non-nullable version_string cannot be null');
@@ -410,9 +440,9 @@ class MinecraftGameVersion implements ModelInterface, ArrayAccess, JsonSerializa
     /**
      * Gets jar_download_url
      *
-     * @return string|null
+     * @return string
      */
-    public function getJarDownloadUrl(): ?string
+    public function getJarDownloadUrl(): string
     {
         return $this->container['jar_download_url'];
     }
@@ -420,11 +450,11 @@ class MinecraftGameVersion implements ModelInterface, ArrayAccess, JsonSerializa
     /**
      * Sets jar_download_url
      *
-     * @param string|null $jar_download_url jar_download_url
+     * @param string $jar_download_url jar_download_url
      *
      * @return $this
      */
-    public function setJarDownloadUrl(?string $jar_download_url): static
+    public function setJarDownloadUrl(string $jar_download_url): static
     {
         if (is_null($jar_download_url)) {
             throw new InvalidArgumentException('non-nullable jar_download_url cannot be null');
@@ -437,9 +467,9 @@ class MinecraftGameVersion implements ModelInterface, ArrayAccess, JsonSerializa
     /**
      * Gets json_download_url
      *
-     * @return string|null
+     * @return string
      */
-    public function getJsonDownloadUrl(): ?string
+    public function getJsonDownloadUrl(): string
     {
         return $this->container['json_download_url'];
     }
@@ -447,11 +477,11 @@ class MinecraftGameVersion implements ModelInterface, ArrayAccess, JsonSerializa
     /**
      * Sets json_download_url
      *
-     * @param string|null $json_download_url json_download_url
+     * @param string $json_download_url json_download_url
      *
      * @return $this
      */
-    public function setJsonDownloadUrl(?string $json_download_url): static
+    public function setJsonDownloadUrl(string $json_download_url): static
     {
         if (is_null($json_download_url)) {
             throw new InvalidArgumentException('non-nullable json_download_url cannot be null');
@@ -464,9 +494,9 @@ class MinecraftGameVersion implements ModelInterface, ArrayAccess, JsonSerializa
     /**
      * Gets approved
      *
-     * @return bool|null
+     * @return bool
      */
-    public function getApproved(): ?bool
+    public function getApproved(): bool
     {
         return $this->container['approved'];
     }
@@ -474,11 +504,11 @@ class MinecraftGameVersion implements ModelInterface, ArrayAccess, JsonSerializa
     /**
      * Sets approved
      *
-     * @param bool|null $approved approved
+     * @param bool $approved approved
      *
      * @return $this
      */
-    public function setApproved(?bool $approved): static
+    public function setApproved(bool $approved): static
     {
         if (is_null($approved)) {
             throw new InvalidArgumentException('non-nullable approved cannot be null');
@@ -491,9 +521,9 @@ class MinecraftGameVersion implements ModelInterface, ArrayAccess, JsonSerializa
     /**
      * Gets date_modified
      *
-     * @return \DateTime|null
+     * @return \DateTime
      */
-    public function getDateModified(): ?\DateTime
+    public function getDateModified(): \DateTime
     {
         return $this->container['date_modified'];
     }
@@ -501,11 +531,11 @@ class MinecraftGameVersion implements ModelInterface, ArrayAccess, JsonSerializa
     /**
      * Sets date_modified
      *
-     * @param \DateTime|null $date_modified date_modified
+     * @param \DateTime $date_modified date_modified
      *
      * @return $this
      */
-    public function setDateModified(?\DateTime $date_modified): static
+    public function setDateModified(\DateTime $date_modified): static
     {
         if (is_null($date_modified)) {
             throw new InvalidArgumentException('non-nullable date_modified cannot be null');
@@ -518,9 +548,9 @@ class MinecraftGameVersion implements ModelInterface, ArrayAccess, JsonSerializa
     /**
      * Gets game_version_type_id
      *
-     * @return int|null
+     * @return int
      */
-    public function getGameVersionTypeId(): ?int
+    public function getGameVersionTypeId(): int
     {
         return $this->container['game_version_type_id'];
     }
@@ -528,11 +558,11 @@ class MinecraftGameVersion implements ModelInterface, ArrayAccess, JsonSerializa
     /**
      * Sets game_version_type_id
      *
-     * @param int|null $game_version_type_id game_version_type_id
+     * @param int $game_version_type_id game_version_type_id
      *
      * @return $this
      */
-    public function setGameVersionTypeId(?int $game_version_type_id): static
+    public function setGameVersionTypeId(int $game_version_type_id): static
     {
         if (is_null($game_version_type_id)) {
             throw new InvalidArgumentException('non-nullable game_version_type_id cannot be null');
@@ -545,9 +575,9 @@ class MinecraftGameVersion implements ModelInterface, ArrayAccess, JsonSerializa
     /**
      * Gets game_version_status
      *
-     * @return \Aternos\CurseForgeApi\Model\GameVersionStatus|null
+     * @return \Aternos\CurseForgeApi\Model\GameVersionStatus
      */
-    public function getGameVersionStatus(): ?\Aternos\CurseForgeApi\Model\GameVersionStatus
+    public function getGameVersionStatus(): \Aternos\CurseForgeApi\Model\GameVersionStatus
     {
         return $this->container['game_version_status'];
     }
@@ -555,11 +585,11 @@ class MinecraftGameVersion implements ModelInterface, ArrayAccess, JsonSerializa
     /**
      * Sets game_version_status
      *
-     * @param \Aternos\CurseForgeApi\Model\GameVersionStatus|null $game_version_status game_version_status
+     * @param \Aternos\CurseForgeApi\Model\GameVersionStatus $game_version_status game_version_status
      *
      * @return $this
      */
-    public function setGameVersionStatus(?\Aternos\CurseForgeApi\Model\GameVersionStatus $game_version_status): static
+    public function setGameVersionStatus(\Aternos\CurseForgeApi\Model\GameVersionStatus $game_version_status): static
     {
         if (is_null($game_version_status)) {
             throw new InvalidArgumentException('non-nullable game_version_status cannot be null');
@@ -572,9 +602,9 @@ class MinecraftGameVersion implements ModelInterface, ArrayAccess, JsonSerializa
     /**
      * Gets game_version_type_status
      *
-     * @return \Aternos\CurseForgeApi\Model\GameVersionTypeStatus|null
+     * @return \Aternos\CurseForgeApi\Model\GameVersionTypeStatus
      */
-    public function getGameVersionTypeStatus(): ?\Aternos\CurseForgeApi\Model\GameVersionTypeStatus
+    public function getGameVersionTypeStatus(): \Aternos\CurseForgeApi\Model\GameVersionTypeStatus
     {
         return $this->container['game_version_type_status'];
     }
@@ -582,11 +612,11 @@ class MinecraftGameVersion implements ModelInterface, ArrayAccess, JsonSerializa
     /**
      * Sets game_version_type_status
      *
-     * @param \Aternos\CurseForgeApi\Model\GameVersionTypeStatus|null $game_version_type_status game_version_type_status
+     * @param \Aternos\CurseForgeApi\Model\GameVersionTypeStatus $game_version_type_status game_version_type_status
      *
      * @return $this
      */
-    public function setGameVersionTypeStatus(?\Aternos\CurseForgeApi\Model\GameVersionTypeStatus $game_version_type_status): static
+    public function setGameVersionTypeStatus(\Aternos\CurseForgeApi\Model\GameVersionTypeStatus $game_version_type_status): static
     {
         if (is_null($game_version_type_status)) {
             throw new InvalidArgumentException('non-nullable game_version_type_status cannot be null');

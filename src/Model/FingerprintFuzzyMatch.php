@@ -272,6 +272,18 @@ class FingerprintFuzzyMatch implements ModelInterface, ArrayAccess, JsonSerializ
     {
         $invalidProperties = [];
 
+        if ($this->container['id'] === null) {
+            $invalidProperties[] = "'id' can't be null";
+        }
+        if ($this->container['file'] === null) {
+            $invalidProperties[] = "'file' can't be null";
+        }
+        if ($this->container['latest_files'] === null) {
+            $invalidProperties[] = "'latest_files' can't be null";
+        }
+        if ($this->container['fingerprints'] === null) {
+            $invalidProperties[] = "'fingerprints' can't be null";
+        }
         return $invalidProperties;
     }
 
@@ -287,9 +299,9 @@ class FingerprintFuzzyMatch implements ModelInterface, ArrayAccess, JsonSerializ
     /**
      * Gets id
      *
-     * @return int|null
+     * @return int
      */
-    public function getId(): ?int
+    public function getId(): int
     {
         return $this->container['id'];
     }
@@ -297,11 +309,11 @@ class FingerprintFuzzyMatch implements ModelInterface, ArrayAccess, JsonSerializ
     /**
      * Sets id
      *
-     * @param int|null $id id
+     * @param int $id id
      *
      * @return $this
      */
-    public function setId(?int $id): static
+    public function setId(int $id): static
     {
         if (is_null($id)) {
             throw new InvalidArgumentException('non-nullable id cannot be null');
@@ -314,9 +326,9 @@ class FingerprintFuzzyMatch implements ModelInterface, ArrayAccess, JsonSerializ
     /**
      * Gets file
      *
-     * @return \Aternos\CurseForgeApi\Model\File|null
+     * @return \Aternos\CurseForgeApi\Model\File
      */
-    public function getFile(): ?\Aternos\CurseForgeApi\Model\File
+    public function getFile(): \Aternos\CurseForgeApi\Model\File
     {
         return $this->container['file'];
     }
@@ -324,11 +336,11 @@ class FingerprintFuzzyMatch implements ModelInterface, ArrayAccess, JsonSerializ
     /**
      * Sets file
      *
-     * @param \Aternos\CurseForgeApi\Model\File|null $file file
+     * @param \Aternos\CurseForgeApi\Model\File $file file
      *
      * @return $this
      */
-    public function setFile(?\Aternos\CurseForgeApi\Model\File $file): static
+    public function setFile(\Aternos\CurseForgeApi\Model\File $file): static
     {
         if (is_null($file)) {
             throw new InvalidArgumentException('non-nullable file cannot be null');
@@ -341,9 +353,9 @@ class FingerprintFuzzyMatch implements ModelInterface, ArrayAccess, JsonSerializ
     /**
      * Gets latest_files
      *
-     * @return \Aternos\CurseForgeApi\Model\File[]|null
+     * @return \Aternos\CurseForgeApi\Model\File[]
      */
-    public function getLatestFiles(): ?array
+    public function getLatestFiles(): array
     {
         return $this->container['latest_files'];
     }
@@ -351,11 +363,11 @@ class FingerprintFuzzyMatch implements ModelInterface, ArrayAccess, JsonSerializ
     /**
      * Sets latest_files
      *
-     * @param \Aternos\CurseForgeApi\Model\File[]|null $latest_files latest_files
+     * @param \Aternos\CurseForgeApi\Model\File[] $latest_files latest_files
      *
      * @return $this
      */
-    public function setLatestFiles(?array $latest_files): static
+    public function setLatestFiles(array $latest_files): static
     {
         if (is_null($latest_files)) {
             throw new InvalidArgumentException('non-nullable latest_files cannot be null');
@@ -368,9 +380,9 @@ class FingerprintFuzzyMatch implements ModelInterface, ArrayAccess, JsonSerializ
     /**
      * Gets fingerprints
      *
-     * @return int[]|null
+     * @return int[]
      */
-    public function getFingerprints(): ?array
+    public function getFingerprints(): array
     {
         return $this->container['fingerprints'];
     }
@@ -378,11 +390,11 @@ class FingerprintFuzzyMatch implements ModelInterface, ArrayAccess, JsonSerializ
     /**
      * Sets fingerprints
      *
-     * @param int[]|null $fingerprints fingerprints
+     * @param int[] $fingerprints fingerprints
      *
      * @return $this
      */
-    public function setFingerprints(?array $fingerprints): static
+    public function setFingerprints(array $fingerprints): static
     {
         if (is_null($fingerprints)) {
             throw new InvalidArgumentException('non-nullable fingerprints cannot be null');

@@ -251,6 +251,9 @@ class GetVersionsV2Response implements ModelInterface, ArrayAccess, JsonSerializ
     {
         $invalidProperties = [];
 
+        if ($this->container['data'] === null) {
+            $invalidProperties[] = "'data' can't be null";
+        }
         return $invalidProperties;
     }
 
@@ -266,9 +269,9 @@ class GetVersionsV2Response implements ModelInterface, ArrayAccess, JsonSerializ
     /**
      * Gets data
      *
-     * @return \Aternos\CurseForgeApi\Model\GameVersionsByTypeV2[]|null
+     * @return \Aternos\CurseForgeApi\Model\GameVersionsByTypeV2[]
      */
-    public function getData(): ?array
+    public function getData(): array
     {
         return $this->container['data'];
     }
@@ -276,11 +279,11 @@ class GetVersionsV2Response implements ModelInterface, ArrayAccess, JsonSerializ
     /**
      * Sets data
      *
-     * @param \Aternos\CurseForgeApi\Model\GameVersionsByTypeV2[]|null $data The response data
+     * @param \Aternos\CurseForgeApi\Model\GameVersionsByTypeV2[] $data The response data
      *
      * @return $this
      */
-    public function setData(?array $data): static
+    public function setData(array $data): static
     {
         if (is_null($data)) {
             throw new InvalidArgumentException('non-nullable data cannot be null');

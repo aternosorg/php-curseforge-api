@@ -91,7 +91,7 @@ class FileIndex implements ModelInterface, ArrayAccess, JsonSerializable
         'filename' => false,
         'release_type' => false,
         'game_version_type_id' => true,
-        'mod_loader' => false
+        'mod_loader' => true
     ];
 
     /**
@@ -286,6 +286,21 @@ class FileIndex implements ModelInterface, ArrayAccess, JsonSerializable
     {
         $invalidProperties = [];
 
+        if ($this->container['game_version'] === null) {
+            $invalidProperties[] = "'game_version' can't be null";
+        }
+        if ($this->container['file_id'] === null) {
+            $invalidProperties[] = "'file_id' can't be null";
+        }
+        if ($this->container['filename'] === null) {
+            $invalidProperties[] = "'filename' can't be null";
+        }
+        if ($this->container['release_type'] === null) {
+            $invalidProperties[] = "'release_type' can't be null";
+        }
+        if ($this->container['game_version_type_id'] === null && !$this->isNullableSetToNull('game_version_type_id')) {
+            $invalidProperties[] = "'game_version_type_id' is required";
+        }
         return $invalidProperties;
     }
 
@@ -301,9 +316,9 @@ class FileIndex implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets game_version
      *
-     * @return string|null
+     * @return string
      */
-    public function getGameVersion(): ?string
+    public function getGameVersion(): string
     {
         return $this->container['game_version'];
     }
@@ -311,11 +326,11 @@ class FileIndex implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets game_version
      *
-     * @param string|null $game_version game_version
+     * @param string $game_version game_version
      *
      * @return $this
      */
-    public function setGameVersion(?string $game_version): static
+    public function setGameVersion(string $game_version): static
     {
         if (is_null($game_version)) {
             throw new InvalidArgumentException('non-nullable game_version cannot be null');
@@ -328,9 +343,9 @@ class FileIndex implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets file_id
      *
-     * @return int|null
+     * @return int
      */
-    public function getFileId(): ?int
+    public function getFileId(): int
     {
         return $this->container['file_id'];
     }
@@ -338,11 +353,11 @@ class FileIndex implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets file_id
      *
-     * @param int|null $file_id file_id
+     * @param int $file_id file_id
      *
      * @return $this
      */
-    public function setFileId(?int $file_id): static
+    public function setFileId(int $file_id): static
     {
         if (is_null($file_id)) {
             throw new InvalidArgumentException('non-nullable file_id cannot be null');
@@ -355,9 +370,9 @@ class FileIndex implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets filename
      *
-     * @return string|null
+     * @return string
      */
-    public function getFilename(): ?string
+    public function getFilename(): string
     {
         return $this->container['filename'];
     }
@@ -365,11 +380,11 @@ class FileIndex implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets filename
      *
-     * @param string|null $filename filename
+     * @param string $filename filename
      *
      * @return $this
      */
-    public function setFilename(?string $filename): static
+    public function setFilename(string $filename): static
     {
         if (is_null($filename)) {
             throw new InvalidArgumentException('non-nullable filename cannot be null');
@@ -382,9 +397,9 @@ class FileIndex implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets release_type
      *
-     * @return \Aternos\CurseForgeApi\Model\FileReleaseType|null
+     * @return \Aternos\CurseForgeApi\Model\FileReleaseType
      */
-    public function getReleaseType(): ?\Aternos\CurseForgeApi\Model\FileReleaseType
+    public function getReleaseType(): \Aternos\CurseForgeApi\Model\FileReleaseType
     {
         return $this->container['release_type'];
     }
@@ -392,11 +407,11 @@ class FileIndex implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets release_type
      *
-     * @param \Aternos\CurseForgeApi\Model\FileReleaseType|null $release_type release_type
+     * @param \Aternos\CurseForgeApi\Model\FileReleaseType $release_type release_type
      *
      * @return $this
      */
-    public function setReleaseType(?\Aternos\CurseForgeApi\Model\FileReleaseType $release_type): static
+    public function setReleaseType(\Aternos\CurseForgeApi\Model\FileReleaseType $release_type): static
     {
         if (is_null($release_type)) {
             throw new InvalidArgumentException('non-nullable release_type cannot be null');
@@ -460,7 +475,14 @@ class FileIndex implements ModelInterface, ArrayAccess, JsonSerializable
     public function setModLoader(?\Aternos\CurseForgeApi\Model\ModLoaderType $mod_loader): static
     {
         if (is_null($mod_loader)) {
-            throw new InvalidArgumentException('non-nullable mod_loader cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'mod_loader');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('mod_loader', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
         $this->container['mod_loader'] = $mod_loader;
 
